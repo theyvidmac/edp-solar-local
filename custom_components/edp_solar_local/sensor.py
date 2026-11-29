@@ -34,8 +34,11 @@ class MeterSensor(SensorEntity):
     def __init__(self, meter, ep, topology, field):
         self.meter, self.ep, self.topology, self.field = meter, ep, topology, field
         name, self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
-        role_label = {'solar': 'Solar', 'grid': 'Grid', 'home': 'Home', 'load': 'Equipment', 'bidirectional': 'Bidirectional'}.get(meter_role({ep: topology}), 'Meter')
-        self._attr_name = f'{role_label} {name.lower()} EP{ep}'
+        role = meter_role({ep: topology})
+        if role not in ('solar', 'grid', 'home', 'load', 'bidirectional'):
+            role = 'unknown'
+        suffix = f'_ep{ep}' if len(meter.snapshot.topology) > 1 and ep in ('01', '02', '03', '04') else ''
+        self._attr_translation_key = f'{role}_{field}{suffix}'
         self._attr_unique_id = f'{meter.mac}_{ep}_{field}'
         info = meter.snapshot.info
         self._attr_device_info = DeviceInfo(

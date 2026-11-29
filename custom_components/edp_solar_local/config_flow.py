@@ -11,28 +11,19 @@ from homeassistant.helpers import selector
 from .const import DOMAIN, CONF_MAC
 from .protocol import normalize_mac, probe, meter_role, base_url
 from .discovery import discover
+from .localization import label
 
 ERRORS = (ValueError, KeyError, TimeoutError, aiohttp.ClientError, OSError)
-ROLES = {
-    'solar': ('Solar production', 'Produção solar'),
-    'grid': ('Grid import / export', 'Importação / exportação da rede'),
-    'home': ('General consumption', 'Consumo geral'),
-    'load': ('Equipment consumption', 'Consumo de equipamento'),
-    'bidirectional': ('Bidirectional meter', 'Medidor bidirecional'),
-    'mixed': ('Mixed measuring points', 'Pontos de medição mistos'),
-    'unknown': ('Unknown meter type', 'Tipo de medidor desconhecido'),
-}
 
 
 class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
-    @property
-    def _pt(self):
-        return self.hass.config.language.lower().startswith('pt')
+    def _text(self, key):
+        return label(self.hass.config.language, key)
 
     def _label(self, snapshot):
-        return ROLES[meter_role(snapshot.topology)][int(self._pt)]
+        return self._text(meter_role(snapshot.topology))
 
     def _default_name(self, snapshot):
         return f'EDP — {self._label(snapshot)}'
@@ -70,8 +61,8 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     def _candidate_label(self, host, detail):
         snapshot = self._snapshots.get(host)
         if snapshot is None:
-            return f'EDP — {host} — ' + ('ativar botão / tipo por confirmar' if self._pt else 'activate button / type unconfirmed')
-        phases = ('Trifásico' if self._pt else 'Three-phase') if snapshot.info.get('isThreePhase') else ('Monofásico' if self._pt else 'Single-phase')
+            return f'EDP — {host} — ' + self._text('pending')
+        phases = self._text('three_phase' if snapshot.info.get('isThreePhase') else 'single_phase')
         return f'{self._label(snapshot)} — {host} — {phases}'
 
     async def async_step_scan(self, user_input=None):
@@ -89,7 +80,7 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return await self._prepare_name(host, snapshot)
         options = [{'value': host, 'label': self._candidate_label(host, detail)}
                    for host, detail in sorted(self._candidates.items(), key=lambda item: (item[0] not in self._snapshots, item[0]))]
-        options.append({'value': 'rescan', 'label': 'Pesquisar novamente' if self._pt else 'Scan again'})
+        options.append({'value': 'rescan', 'label': self._text('rescan')})
         return self.async_show_form(step_id='scan', data_schema=vol.Schema({
             vol.Required(CONF_HOST): selector.SelectSelector(selector.SelectSelectorConfig(options=options)),
         }), errors=errors)

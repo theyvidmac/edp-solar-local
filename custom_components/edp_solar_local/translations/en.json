@@ -8,50 +8,684 @@
           "scan": "Discover on local network",
           "manual": "Enter IP manually"
         },
-        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
+        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
       },
       "discovery_confirm": {
         "title": "EDP meter discovered",
-        "description": "Meter at {host}. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Then confirm."
+        "description": "Meter at {host}. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Then confirm."
       },
       "reconfigure": {
         "title": "Update IP address",
+        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
         "data": {
           "host": "IP address"
-        },
-        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
+        }
       },
       "manual": {
         "title": "Add EDP meter",
-        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Enter the private IP address.",
+        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Enter the private IP address.",
         "data": {
           "host": "IP address"
         }
       },
       "scan": {
         "title": "Discovered meters",
-        "description": "Before scanning or retrying, activate the local meter interface. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Choose a meter or Scan again. Add each meter separately.",
+        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Choose a meter or Scan again. Add each meter separately.",
         "data": {
           "host": "Meter"
         }
       },
       "name": {
         "title": "Identify meter",
-        "description": "Type: {role}. IP: {host}. Optionally enter a property and change the suggested name.",
+        "description": "Type: {role}. IP: {host}. You can change the suggested name or enter a property.",
         "data": {
-          "name": "Name",
+          "name": "Meter name",
           "property": "Property (optional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
+      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
     },
     "abort": {
       "already_configured": "Meter already configured.",
       "not_supported": "Unsupported device.",
       "reconfigure_successful": "Address updated.",
-      "no_devices": "No meters found. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
+      "no_devices": "No meters found. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "solar_power_aplus": {
+        "name": "Reverse direction power"
+      },
+      "solar_power_aplus_ep01": {
+        "name": "Reverse direction power (total)"
+      },
+      "solar_power_aplus_ep02": {
+        "name": "Reverse direction power (phase R)"
+      },
+      "solar_power_aplus_ep03": {
+        "name": "Reverse direction power (phase S)"
+      },
+      "solar_power_aplus_ep04": {
+        "name": "Reverse direction power (phase T)"
+      },
+      "solar_power_aminus": {
+        "name": "Solar production"
+      },
+      "solar_power_aminus_ep01": {
+        "name": "Solar production (total)"
+      },
+      "solar_power_aminus_ep02": {
+        "name": "Solar production (phase R)"
+      },
+      "solar_power_aminus_ep03": {
+        "name": "Solar production (phase S)"
+      },
+      "solar_power_aminus_ep04": {
+        "name": "Solar production (phase T)"
+      },
+      "solar_energy_aplus": {
+        "name": "Reverse direction energy"
+      },
+      "solar_energy_aplus_ep01": {
+        "name": "Reverse direction energy (total)"
+      },
+      "solar_energy_aplus_ep02": {
+        "name": "Reverse direction energy (phase R)"
+      },
+      "solar_energy_aplus_ep03": {
+        "name": "Reverse direction energy (phase S)"
+      },
+      "solar_energy_aplus_ep04": {
+        "name": "Reverse direction energy (phase T)"
+      },
+      "solar_energy_aminus": {
+        "name": "Accumulated solar energy"
+      },
+      "solar_energy_aminus_ep01": {
+        "name": "Accumulated solar energy (total)"
+      },
+      "solar_energy_aminus_ep02": {
+        "name": "Accumulated solar energy (phase R)"
+      },
+      "solar_energy_aminus_ep03": {
+        "name": "Accumulated solar energy (phase S)"
+      },
+      "solar_energy_aminus_ep04": {
+        "name": "Accumulated solar energy (phase T)"
+      },
+      "solar_voltage": {
+        "name": "Voltage"
+      },
+      "solar_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "solar_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "solar_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "solar_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "solar_current": {
+        "name": "Current"
+      },
+      "solar_current_ep01": {
+        "name": "Current (total)"
+      },
+      "solar_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "solar_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "solar_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "solar_power_factor": {
+        "name": "Signed power factor"
+      },
+      "solar_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "solar_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "solar_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "solar_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      },
+      "grid_power_aplus": {
+        "name": "Grid import power"
+      },
+      "grid_power_aplus_ep01": {
+        "name": "Grid import power (total)"
+      },
+      "grid_power_aplus_ep02": {
+        "name": "Grid import power (phase R)"
+      },
+      "grid_power_aplus_ep03": {
+        "name": "Grid import power (phase S)"
+      },
+      "grid_power_aplus_ep04": {
+        "name": "Grid import power (phase T)"
+      },
+      "grid_power_aminus": {
+        "name": "Grid export power"
+      },
+      "grid_power_aminus_ep01": {
+        "name": "Grid export power (total)"
+      },
+      "grid_power_aminus_ep02": {
+        "name": "Grid export power (phase R)"
+      },
+      "grid_power_aminus_ep03": {
+        "name": "Grid export power (phase S)"
+      },
+      "grid_power_aminus_ep04": {
+        "name": "Grid export power (phase T)"
+      },
+      "grid_energy_aplus": {
+        "name": "Imported energy"
+      },
+      "grid_energy_aplus_ep01": {
+        "name": "Imported energy (total)"
+      },
+      "grid_energy_aplus_ep02": {
+        "name": "Imported energy (phase R)"
+      },
+      "grid_energy_aplus_ep03": {
+        "name": "Imported energy (phase S)"
+      },
+      "grid_energy_aplus_ep04": {
+        "name": "Imported energy (phase T)"
+      },
+      "grid_energy_aminus": {
+        "name": "Exported energy"
+      },
+      "grid_energy_aminus_ep01": {
+        "name": "Exported energy (total)"
+      },
+      "grid_energy_aminus_ep02": {
+        "name": "Exported energy (phase R)"
+      },
+      "grid_energy_aminus_ep03": {
+        "name": "Exported energy (phase S)"
+      },
+      "grid_energy_aminus_ep04": {
+        "name": "Exported energy (phase T)"
+      },
+      "grid_voltage": {
+        "name": "Voltage"
+      },
+      "grid_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "grid_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "grid_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "grid_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "grid_current": {
+        "name": "Current"
+      },
+      "grid_current_ep01": {
+        "name": "Current (total)"
+      },
+      "grid_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "grid_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "grid_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "grid_power_factor": {
+        "name": "Signed power factor"
+      },
+      "grid_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "grid_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "grid_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "grid_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      },
+      "home_power_aplus": {
+        "name": "Positive active power"
+      },
+      "home_power_aplus_ep01": {
+        "name": "Positive active power (total)"
+      },
+      "home_power_aplus_ep02": {
+        "name": "Positive active power (phase R)"
+      },
+      "home_power_aplus_ep03": {
+        "name": "Positive active power (phase S)"
+      },
+      "home_power_aplus_ep04": {
+        "name": "Positive active power (phase T)"
+      },
+      "home_power_aminus": {
+        "name": "Negative active power"
+      },
+      "home_power_aminus_ep01": {
+        "name": "Negative active power (total)"
+      },
+      "home_power_aminus_ep02": {
+        "name": "Negative active power (phase R)"
+      },
+      "home_power_aminus_ep03": {
+        "name": "Negative active power (phase S)"
+      },
+      "home_power_aminus_ep04": {
+        "name": "Negative active power (phase T)"
+      },
+      "home_energy_aplus": {
+        "name": "Positive active energy"
+      },
+      "home_energy_aplus_ep01": {
+        "name": "Positive active energy (total)"
+      },
+      "home_energy_aplus_ep02": {
+        "name": "Positive active energy (phase R)"
+      },
+      "home_energy_aplus_ep03": {
+        "name": "Positive active energy (phase S)"
+      },
+      "home_energy_aplus_ep04": {
+        "name": "Positive active energy (phase T)"
+      },
+      "home_energy_aminus": {
+        "name": "Negative active energy"
+      },
+      "home_energy_aminus_ep01": {
+        "name": "Negative active energy (total)"
+      },
+      "home_energy_aminus_ep02": {
+        "name": "Negative active energy (phase R)"
+      },
+      "home_energy_aminus_ep03": {
+        "name": "Negative active energy (phase S)"
+      },
+      "home_energy_aminus_ep04": {
+        "name": "Negative active energy (phase T)"
+      },
+      "home_voltage": {
+        "name": "Voltage"
+      },
+      "home_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "home_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "home_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "home_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "home_current": {
+        "name": "Current"
+      },
+      "home_current_ep01": {
+        "name": "Current (total)"
+      },
+      "home_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "home_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "home_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "home_power_factor": {
+        "name": "Signed power factor"
+      },
+      "home_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "home_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "home_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "home_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      },
+      "load_power_aplus": {
+        "name": "Positive active power"
+      },
+      "load_power_aplus_ep01": {
+        "name": "Positive active power (total)"
+      },
+      "load_power_aplus_ep02": {
+        "name": "Positive active power (phase R)"
+      },
+      "load_power_aplus_ep03": {
+        "name": "Positive active power (phase S)"
+      },
+      "load_power_aplus_ep04": {
+        "name": "Positive active power (phase T)"
+      },
+      "load_power_aminus": {
+        "name": "Negative active power"
+      },
+      "load_power_aminus_ep01": {
+        "name": "Negative active power (total)"
+      },
+      "load_power_aminus_ep02": {
+        "name": "Negative active power (phase R)"
+      },
+      "load_power_aminus_ep03": {
+        "name": "Negative active power (phase S)"
+      },
+      "load_power_aminus_ep04": {
+        "name": "Negative active power (phase T)"
+      },
+      "load_energy_aplus": {
+        "name": "Positive active energy"
+      },
+      "load_energy_aplus_ep01": {
+        "name": "Positive active energy (total)"
+      },
+      "load_energy_aplus_ep02": {
+        "name": "Positive active energy (phase R)"
+      },
+      "load_energy_aplus_ep03": {
+        "name": "Positive active energy (phase S)"
+      },
+      "load_energy_aplus_ep04": {
+        "name": "Positive active energy (phase T)"
+      },
+      "load_energy_aminus": {
+        "name": "Negative active energy"
+      },
+      "load_energy_aminus_ep01": {
+        "name": "Negative active energy (total)"
+      },
+      "load_energy_aminus_ep02": {
+        "name": "Negative active energy (phase R)"
+      },
+      "load_energy_aminus_ep03": {
+        "name": "Negative active energy (phase S)"
+      },
+      "load_energy_aminus_ep04": {
+        "name": "Negative active energy (phase T)"
+      },
+      "load_voltage": {
+        "name": "Voltage"
+      },
+      "load_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "load_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "load_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "load_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "load_current": {
+        "name": "Current"
+      },
+      "load_current_ep01": {
+        "name": "Current (total)"
+      },
+      "load_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "load_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "load_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "load_power_factor": {
+        "name": "Signed power factor"
+      },
+      "load_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "load_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "load_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "load_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      },
+      "bidirectional_power_aplus": {
+        "name": "Positive active power"
+      },
+      "bidirectional_power_aplus_ep01": {
+        "name": "Positive active power (total)"
+      },
+      "bidirectional_power_aplus_ep02": {
+        "name": "Positive active power (phase R)"
+      },
+      "bidirectional_power_aplus_ep03": {
+        "name": "Positive active power (phase S)"
+      },
+      "bidirectional_power_aplus_ep04": {
+        "name": "Positive active power (phase T)"
+      },
+      "bidirectional_power_aminus": {
+        "name": "Negative active power"
+      },
+      "bidirectional_power_aminus_ep01": {
+        "name": "Negative active power (total)"
+      },
+      "bidirectional_power_aminus_ep02": {
+        "name": "Negative active power (phase R)"
+      },
+      "bidirectional_power_aminus_ep03": {
+        "name": "Negative active power (phase S)"
+      },
+      "bidirectional_power_aminus_ep04": {
+        "name": "Negative active power (phase T)"
+      },
+      "bidirectional_energy_aplus": {
+        "name": "Positive active energy"
+      },
+      "bidirectional_energy_aplus_ep01": {
+        "name": "Positive active energy (total)"
+      },
+      "bidirectional_energy_aplus_ep02": {
+        "name": "Positive active energy (phase R)"
+      },
+      "bidirectional_energy_aplus_ep03": {
+        "name": "Positive active energy (phase S)"
+      },
+      "bidirectional_energy_aplus_ep04": {
+        "name": "Positive active energy (phase T)"
+      },
+      "bidirectional_energy_aminus": {
+        "name": "Negative active energy"
+      },
+      "bidirectional_energy_aminus_ep01": {
+        "name": "Negative active energy (total)"
+      },
+      "bidirectional_energy_aminus_ep02": {
+        "name": "Negative active energy (phase R)"
+      },
+      "bidirectional_energy_aminus_ep03": {
+        "name": "Negative active energy (phase S)"
+      },
+      "bidirectional_energy_aminus_ep04": {
+        "name": "Negative active energy (phase T)"
+      },
+      "bidirectional_voltage": {
+        "name": "Voltage"
+      },
+      "bidirectional_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "bidirectional_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "bidirectional_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "bidirectional_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "bidirectional_current": {
+        "name": "Current"
+      },
+      "bidirectional_current_ep01": {
+        "name": "Current (total)"
+      },
+      "bidirectional_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "bidirectional_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "bidirectional_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "bidirectional_power_factor": {
+        "name": "Signed power factor"
+      },
+      "bidirectional_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "bidirectional_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "bidirectional_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "bidirectional_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      },
+      "unknown_power_aplus": {
+        "name": "Positive active power"
+      },
+      "unknown_power_aplus_ep01": {
+        "name": "Positive active power (total)"
+      },
+      "unknown_power_aplus_ep02": {
+        "name": "Positive active power (phase R)"
+      },
+      "unknown_power_aplus_ep03": {
+        "name": "Positive active power (phase S)"
+      },
+      "unknown_power_aplus_ep04": {
+        "name": "Positive active power (phase T)"
+      },
+      "unknown_power_aminus": {
+        "name": "Negative active power"
+      },
+      "unknown_power_aminus_ep01": {
+        "name": "Negative active power (total)"
+      },
+      "unknown_power_aminus_ep02": {
+        "name": "Negative active power (phase R)"
+      },
+      "unknown_power_aminus_ep03": {
+        "name": "Negative active power (phase S)"
+      },
+      "unknown_power_aminus_ep04": {
+        "name": "Negative active power (phase T)"
+      },
+      "unknown_energy_aplus": {
+        "name": "Positive active energy"
+      },
+      "unknown_energy_aplus_ep01": {
+        "name": "Positive active energy (total)"
+      },
+      "unknown_energy_aplus_ep02": {
+        "name": "Positive active energy (phase R)"
+      },
+      "unknown_energy_aplus_ep03": {
+        "name": "Positive active energy (phase S)"
+      },
+      "unknown_energy_aplus_ep04": {
+        "name": "Positive active energy (phase T)"
+      },
+      "unknown_energy_aminus": {
+        "name": "Negative active energy"
+      },
+      "unknown_energy_aminus_ep01": {
+        "name": "Negative active energy (total)"
+      },
+      "unknown_energy_aminus_ep02": {
+        "name": "Negative active energy (phase R)"
+      },
+      "unknown_energy_aminus_ep03": {
+        "name": "Negative active energy (phase S)"
+      },
+      "unknown_energy_aminus_ep04": {
+        "name": "Negative active energy (phase T)"
+      },
+      "unknown_voltage": {
+        "name": "Voltage"
+      },
+      "unknown_voltage_ep01": {
+        "name": "Voltage (total)"
+      },
+      "unknown_voltage_ep02": {
+        "name": "Voltage (phase R)"
+      },
+      "unknown_voltage_ep03": {
+        "name": "Voltage (phase S)"
+      },
+      "unknown_voltage_ep04": {
+        "name": "Voltage (phase T)"
+      },
+      "unknown_current": {
+        "name": "Current"
+      },
+      "unknown_current_ep01": {
+        "name": "Current (total)"
+      },
+      "unknown_current_ep02": {
+        "name": "Current (phase R)"
+      },
+      "unknown_current_ep03": {
+        "name": "Current (phase S)"
+      },
+      "unknown_current_ep04": {
+        "name": "Current (phase T)"
+      },
+      "unknown_power_factor": {
+        "name": "Signed power factor"
+      },
+      "unknown_power_factor_ep01": {
+        "name": "Signed power factor (total)"
+      },
+      "unknown_power_factor_ep02": {
+        "name": "Signed power factor (phase R)"
+      },
+      "unknown_power_factor_ep03": {
+        "name": "Signed power factor (phase S)"
+      },
+      "unknown_power_factor_ep04": {
+        "name": "Signed power factor (phase T)"
+      }
     }
   }
 }
