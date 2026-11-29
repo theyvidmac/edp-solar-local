@@ -5,6 +5,7 @@ from homeassistant.helpers.device_registry import DeviceInfo, CONNECTION_NETWORK
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN
+from .protocol import meter_role
 
 FIELDS = {
     'power_aplus': ('Positive active power', SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
@@ -33,7 +34,8 @@ class MeterSensor(SensorEntity):
     def __init__(self, meter, ep, topology, field):
         self.meter, self.ep, self.topology, self.field = meter, ep, topology, field
         name, self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
-        self._attr_name = f'{name} EP{ep}'
+        role_label = {'solar': 'Solar', 'grid': 'Grid', 'home': 'Home', 'load': 'Equipment', 'bidirectional': 'Bidirectional'}.get(meter_role({ep: topology}), 'Meter')
+        self._attr_name = f'{role_label} {name.lower()} EP{ep}'
         self._attr_unique_id = f'{meter.mac}_{ep}_{field}'
         info = meter.snapshot.info
         self._attr_device_info = DeviceInfo(

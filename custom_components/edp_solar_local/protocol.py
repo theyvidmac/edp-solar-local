@@ -105,10 +105,10 @@ class Snapshot:
         return bool(self.info and self.config_seen and any(ep in self.modules for ep in self.topology))
 
 
-async def probe(session, host):
+async def probe(session, host, timeout=18):
     """Get a complete initial snapshot and close the stream."""
     snapshot = Snapshot()
-    async with asyncio.timeout(18):
+    async with asyncio.timeout(timeout):
         # Read identity before making any POST to a newly supplied address.
         stream = events(session, host)
         try:
@@ -119,3 +119,17 @@ async def probe(session, host):
         finally:
             await stream.aclose()
     raise ValueError('No metering data received')
+
+
+ROLE_BY_TOPOLOGY = {
+    'MODULOPRODUCAO': 'solar', 'GERALPRODUCAO': 'solar',
+    'GERALBI': 'grid', 'GERAL': 'home',
+    'MODULOCONSUMO': 'load', 'MODULOBI': 'bidirectional',
+}
+
+def meter_role(topology):
+    """Classify configured points, never guess from IP or power sign."""
+    roles = {ROLE_BY_TOPOLOGY.get(value, 'unknown') for value in topology.values() if value != 'EMPTY'}
+    if not roles:
+        return 'unknown'
+    return next(iter(roles)) if len(roles) == 1 else 'mixed'

@@ -86,6 +86,10 @@ class Meter:
                 delay = min(delay * 2, 120)
 
 
+async def _reload_entry(hass, entry):
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
 async def async_setup_entry(hass, entry):
     try:
         snapshot = await probe(async_get_clientsession(hass), entry.data[CONF_HOST])
@@ -96,6 +100,7 @@ async def async_setup_entry(hass, entry):
     meter = Meter(hass, entry, snapshot)
     entry.runtime_data = meter
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_reload_entry))
     meter.task = entry.async_create_background_task(hass, meter.run(), 'EDP local stream')
     return True
 

@@ -35,6 +35,10 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(s.modules['04']['power_aminus'],260)
         self.assertNotIn('passwordRequired',s.info)
 
+    def test_role_detection(self):
+        for topology, expected in [({'04':'MODULOPRODUCAO'}, 'solar'), ({'01':'GERALBI'}, 'grid'), ({'02':'GERAL'}, 'home'), ({'02':'MODULOCONSUMO'}, 'load'), ({'02':'MODULOBI'}, 'bidirectional'), ({'01':'EMPTY'}, 'unknown'), ({'02':'GERAL','04':'MODULOPRODUCAO'}, 'mixed'), ({'02':'UNRECOGNIZED'}, 'unknown')]:
+            self.assertEqual(protocol.meter_role(topology), expected)
+
     def test_missing_data(self):
         s=protocol.Snapshot()
         s.update('info',INFO); s.update('device_config',CONFIG)

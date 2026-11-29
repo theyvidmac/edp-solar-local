@@ -7,46 +7,51 @@
         "menu_options": {
           "scan": "Discover on local network",
           "manual": "Enter IP manually"
-        }
+        },
+        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
       },
       "discovery_confirm": {
         "title": "EDP meter discovered",
-        "description": "Meter at {host}. Confirm its local interface is enabled.",
-        "data": {
-          "name": "Name"
-        }
+        "description": "Meter at {host}. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Then confirm."
       },
       "reconfigure": {
         "title": "Update IP address",
         "data": {
           "host": "IP address"
-        }
+        },
+        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
       },
       "manual": {
         "title": "Add EDP meter",
-        "description": "Enable the local meter interface if needed. Enter its private IP address.",
+        "description": "On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Enter the private IP address.",
         "data": {
-          "host": "IP address",
-          "name": "Name"
+          "host": "IP address"
         }
       },
       "scan": {
         "title": "Discovered meters",
-        "description": "Choose a meter. Maintenance mode may be necessary.",
+        "description": "Before scanning or retrying, activate the local meter interface. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models. Choose a meter or Scan again. Add each meter separately.",
         "data": {
-          "host": "Meter",
-          "name": "Name"
+          "host": "Meter"
+        }
+      },
+      "name": {
+        "title": "Identify meter",
+        "description": "Type: {role}. IP: {host}. Optionally enter a property and change the suggested name.",
+        "data": {
+          "name": "Name",
+          "property": "Property (optional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Unable to read meter. Check the IP and maintenance mode."
+      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
     },
     "abort": {
       "already_configured": "Meter already configured.",
       "not_supported": "Unsupported device.",
       "reconfigure_successful": "Address updated.",
-      "no_devices": "No new meters found. Enable the local interface or try manual IP setup."
+      "no_devices": "No meters found. On compatible models, hold the external black meter button for about 10 seconds (5–10 s, until the LED flashes once). Do not open the panel, reset the meter or change Wi-Fi settings. Check the manual for other models."
     }
   }
 }
