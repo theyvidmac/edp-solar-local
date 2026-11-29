@@ -1,0 +1,7 @@
+{
+  "name": "EDP Solar Local",
+  "homeassistant": "2026.11.0",
+  "country": [
+    "PT"
+  ]
+}

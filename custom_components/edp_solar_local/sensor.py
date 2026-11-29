@@ -1,0 +1,64 @@
+"""Expose the configured measuring points only (no duplicate aggregate)."""
+from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
+from homeassistant.const import UnitOfEnergy, UnitOfPower, UnitOfElectricPotential, UnitOfElectricCurrent
+from homeassistant.helpers.device_registry import DeviceInfo, CONNECTION_NETWORK_MAC, format_mac
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
+
+from .const import DOMAIN
+
+FIELDS = {
+    'power_aplus': ('Positive active power', SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
+    'power_aminus': ('Negative active power', SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
+    'energy_aplus': ('Positive active energy', SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
+    'energy_aminus': ('Negative active energy', SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
+    'voltage': ('Voltage', SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT, SensorStateClass.MEASUREMENT),
+    'current': ('Current', SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE, SensorStateClass.MEASUREMENT),
+    'power_factor': ('Signed power factor', None, None, SensorStateClass.MEASUREMENT),
+}
+
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    meter = entry.runtime_data
+    # The meter can send an unconfigured aggregate plus individual phases.
+    # Only expose endpoints whose topology is explicitly non-empty.
+    async_add_entities([MeterSensor(meter, ep, topology, field)
+                        for ep, topology in meter.snapshot.topology.items()
+                        for field in FIELDS])
+
+
+class MeterSensor(SensorEntity):
+    _attr_should_poll = False
+    _attr_has_entity_name = True
+
+    def __init__(self, meter, ep, topology, field):
+        self.meter, self.ep, self.topology, self.field = meter, ep, topology, field
+        name, self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
+        self._attr_name = f'{name} EP{ep}'
+        self._attr_unique_id = f'{meter.mac}_{ep}_{field}'
+        info = meter.snapshot.info
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, meter.mac)},
+            connections={(CONNECTION_NETWORK_MAC, format_mac(meter.mac))},
+            name=meter.entry.title, manufacturer='EDP', model=str(info.get('model')),
+            sw_version=info.get('fwVer'), hw_version=info.get('hwVer'),
+            serial_number=info.get('serialNumber'),
+        )
+
+    @property
+    def available(self):
+        return (self.meter.available and self.ep in self.meter.snapshot.topology
+                and self.field in self.meter.snapshot.modules.get(self.ep, {}))
+
+    @property
+    def native_value(self):
+        if not self.available:
+            return None
+        val = self.meter.snapshot.modules[self.ep][self.field]
+        return val / 1000 if self.field.startswith('energy_') else val
+
+    @property
+    def extra_state_attributes(self):
+        return {'measuring_point': self.ep, 'topology': self.meter.snapshot.topology.get(self.ep)}
+
+    async def async_added_to_hass(self):
+        self.async_on_remove(async_dispatcher_connect(self.hass, self.meter.signal, self.async_write_ha_state))

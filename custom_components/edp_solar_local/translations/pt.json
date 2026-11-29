@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "EDP Solar Local: {name}",
+    "step": {
+      "user": {
+        "title": "Adicionar medidor EDP",
+        "menu_options": {
+          "scan": "Procurar na rede local",
+          "manual": "Introduzir IP manualmente"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Medidor EDP encontrado",
+        "description": "Medidor em {host}. Confirma que a interface local está ativa.",
+        "data": {
+          "name": "Nome"
+        }
+      },
+      "reconfigure": {
+        "title": "Atualizar endereço IP",
+        "data": {
+          "host": "Endereço IP"
+        }
+      },
+      "manual": {
+        "title": "Adicionar medidor EDP",
+        "description": "Ativa a interface local do medidor, se necessário. Introduz o IP privado.",
+        "data": {
+          "host": "Endereço IP",
+          "name": "Nome"
+        }
+      },
+      "scan": {
+        "title": "Medidores encontrados",
+        "description": "Escolhe um medidor. Poderá ser necessário ativar o modo de manutenção.",
+        "data": {
+          "host": "Medidor",
+          "name": "Nome"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível ler o medidor. Confirma o IP e o modo de manutenção."
+    },
+    "abort": {
+      "already_configured": "Medidor já configurado.",
+      "not_supported": "Dispositivo não suportado.",
+      "reconfigure_successful": "Endereço atualizado.",
+      "no_devices": "Nenhum medidor novo encontrado. Ativa a interface local ou tenta a configuração manual por IP."
+    }
+  }
+}

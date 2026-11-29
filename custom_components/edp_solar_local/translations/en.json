@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "EDP Solar Local: {name}",
+    "step": {
+      "user": {
+        "title": "Add EDP meter",
+        "menu_options": {
+          "scan": "Discover on local network",
+          "manual": "Enter IP manually"
+        }
+      },
+      "discovery_confirm": {
+        "title": "EDP meter discovered",
+        "description": "Meter at {host}. Confirm its local interface is enabled.",
+        "data": {
+          "name": "Name"
+        }
+      },
+      "reconfigure": {
+        "title": "Update IP address",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "manual": {
+        "title": "Add EDP meter",
+        "description": "Enable the local meter interface if needed. Enter its private IP address.",
+        "data": {
+          "host": "IP address",
+          "name": "Name"
+        }
+      },
+      "scan": {
+        "title": "Discovered meters",
+        "description": "Choose a meter. Maintenance mode may be necessary.",
+        "data": {
+          "host": "Meter",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to read meter. Check the IP and maintenance mode."
+    },
+    "abort": {
+      "already_configured": "Meter already configured.",
+      "not_supported": "Unsupported device.",
+      "reconfigure_successful": "Address updated.",
+      "no_devices": "No new meters found. Enable the local interface or try manual IP setup."
+    }
+  }
+}
