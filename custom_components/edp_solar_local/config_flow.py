@@ -98,6 +98,18 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._selected_host = host
         self._selected_mac = normalize_mac(snapshot.info['macAddr'])
         self._selected_snapshot = snapshot
+        if self.source == config_entries.SOURCE_USER:
+            for flow in self._async_in_progress(
+                include_uninitialized=True,
+                match_context={
+                    "unique_id": self._selected_mac,
+                    "source": config_entries.SOURCE_DHCP,
+                },
+            ):
+                self.hass.config_entries.flow.async_abort(
+                    flow["flow_id"]
+                )
+
         await self.async_set_unique_id(self._selected_mac)
         self._abort_if_unique_id_configured(updates={CONF_HOST: host})
         return await self.async_step_name()
