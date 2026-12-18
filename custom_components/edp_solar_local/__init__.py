@@ -13,6 +13,7 @@ from .protocol import Snapshot, events, keepalive, normalize_mac, probe
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
+EXPECTED_ERRORS = (ValueError, TimeoutError, aiohttp.ClientError, StopAsyncIteration, OSError)
 
 
 class Meter:
@@ -71,23 +72,23 @@ class Meter:
             await stream.aclose()
 
     async def run(self):
+        """Keep the stream open forever; any failure marks the meter unavailable."""
         delay = 5
         while True:
             try:
-                self.host = self.entry.data[CONF_HOST]
                 await self._read()
-            except (ValueError, TimeoutError, aiohttp.ClientError, StopAsyncIteration, OSError):
+            except EXPECTED_ERRORS:
                 if self.available:
                     _LOGGER.warning('EDP meter disconnected; retrying (maintenance mode may be required)')
                     delay = 5
-                self.available = False
-                self.notify()
-                await asyncio.sleep(delay)
-                delay = min(delay * 2, 120)
-
-
-async def _reload_entry(hass, entry):
-    await hass.config_entries.async_reload(entry.entry_id)
+            except Exception:  # noqa: BLE001 - never let the loop die with stale values shown
+                _LOGGER.exception('Unexpected error reading EDP meter; retrying')
+                if self.available:
+                    delay = 5
+            self.available = False
+            self.notify()
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 120)
 
 
 async def async_setup_entry(hass, entry):
@@ -100,7 +101,6 @@ async def async_setup_entry(hass, entry):
     meter = Meter(hass, entry, snapshot)
     entry.runtime_data = meter
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    entry.async_on_unload(entry.add_update_listener(_reload_entry))
     meter.task = entry.async_create_background_task(hass, meter.run(), 'EDP local stream')
     return True
 
