@@ -55,6 +55,8 @@ class Meter:
                     if snapshot.info and normalize_mac(snapshot.info['macAddr']) != self.mac:
                         raise ValueError('Meter identity changed')
             self.snapshot = snapshot
+            if not self.available:
+                _LOGGER.info('EDP meter "%s" (%s) reconnected', self.entry.title, self.host)
             self.available = True
             self.notify()
             keep_task = asyncio.create_task(self._keepalive_loop())
@@ -91,10 +93,12 @@ class Meter:
                 await self._read()
             except EXPECTED_ERRORS:
                 if self.available:
-                    _LOGGER.warning('EDP meter disconnected; retrying (maintenance mode may be required)')
+                    _LOGGER.warning('EDP meter "%s" (%s) disconnected; retrying (maintenance mode may be required)',
+                                    self.entry.title, self.host)
                     delay = 5
             except Exception:  # noqa: BLE001 - never let the loop die with stale values shown
-                _LOGGER.exception('Unexpected error reading EDP meter; retrying')
+                _LOGGER.exception('Unexpected error reading EDP meter "%s" (%s); retrying',
+                                  self.entry.title, self.host)
                 if self.available:
                     delay = 5
             self.available = False

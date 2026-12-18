@@ -81,7 +81,7 @@ async def test_setup_retry_on_wrong_mac(hass, mock_meter):
     assert entry.state is ConfigEntryState.SETUP_RETRY
 
 
-async def test_unexpected_error_marks_unavailable(hass, mock_meter):
+async def test_unexpected_error_marks_unavailable(hass, mock_meter, caplog):
     """An unexpected exception must not leave entities showing frozen values."""
     async def broken(session, host):
         for item in EVENTS:
@@ -96,6 +96,8 @@ async def test_unexpected_error_marks_unavailable(hass, mock_meter):
                 break
             await asyncio.sleep(0)
         assert hass.states.get(entity_id).state == 'unavailable'
+        # The log names the meter, so drops can be told apart with several meters.
+        assert 'Unexpected error reading EDP meter "EDP Solar" (192.168.1.50)' in caplog.text
         # The loop is still alive (waiting to retry), not dead.
         assert not entry.runtime_data.task.done()
         assert await hass.config_entries.async_unload(entry.entry_id)
@@ -119,4 +121,34 @@ async def test_house_meter(hass, house_meter):
     contracted = hass.states.get(entities[f'{HOUSE_MAC}_contracted_power'].entity_id)
     assert contracted.state == '6900'
     assert contracted.name == 'House meter Contracted power'
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_disconnect_and_reconnect_are_logged(hass, mock_meter, caplog):
+    """A dropped stream logs a warning naming the meter, and the recovery is logged too."""
+    import logging
+    caplog.set_level(logging.INFO, logger='custom_components.edp_solar_local')
+    calls = 0
+
+    async def flaky(session, host):
+        nonlocal calls
+        calls += 1
+        for item in EVENTS:
+            yield item
+        if calls == 1:
+            raise OSError('connection reset')
+        await asyncio.Event().wait()
+
+    real_sleep = asyncio.sleep  # the retry back-off is skipped below
+
+    with patch('custom_components.edp_solar_local.events', flaky), \
+            patch('custom_components.edp_solar_local.asyncio.sleep', new=lambda _: real_sleep(0)):
+        entry = await _setup(hass)
+        for _ in range(100):
+            if 'reconnected' in caplog.text:
+                break
+            await real_sleep(0)
+    assert 'EDP meter "EDP Solar" (192.168.1.50) disconnected' in caplog.text
+    assert 'EDP meter "EDP Solar" (192.168.1.50) reconnected' in caplog.text
+    assert entry.runtime_data.available
     assert await hass.config_entries.async_unload(entry.entry_id)
