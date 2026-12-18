@@ -3,7 +3,7 @@
     "flow_title": "EDP Solar Local: {name}",
     "step": {
       "user": {
-        "title": "Añadir medidor EDP",
+        "title": "Añadir contador EDP",
         "menu_options": {
           "scan": "Buscar en la red local",
           "manual": "Introducir IP manualmente"
@@ -11,8 +11,8 @@
         "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi."
       },
       "discovery_confirm": {
-        "title": "Medidor EDP encontrado",
-        "description": "Medidor en {host}. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Después confirma."
+        "title": "Contador EDP encontrado",
+        "description": "Contador en {host}. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Después confirma."
       },
       "reconfigure": {
         "title": "Actualizar dirección IP",
@@ -22,45 +22,45 @@
         }
       },
       "manual": {
-        "title": "Añadir medidor EDP",
+        "title": "Añadir contador EDP",
         "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Introduce la IP privada.",
         "data": {
           "host": "Dirección IP"
         }
       },
       "scan": {
-        "title": "Medidores encontrados",
-        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Elige un medidor o Buscar de nuevo. Añade cada medidor por separado.",
+        "title": "Contadores encontrados",
+        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Elige un contador o Buscar de nuevo. Añade cada contador por separado.",
         "data": {
-          "host": "Medidor"
+          "host": "Contador"
         }
       },
       "name": {
-        "title": "Identificar medidor",
+        "title": "Identificar contador",
         "description": "Tipo: {role}. IP: {host}. Puedes cambiar el nombre sugerido o indicar la propiedad.",
         "data": {
-          "name": "Nombre del medidor",
+          "name": "Nombre del contador",
           "property": "Propiedad (opcional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "No se pudo leer el medidor. Comprueba la IP. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
-      "no_devices": "No se encontraron medidores. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
+      "cannot_connect": "No se pudo leer el contador. Comprueba la IP. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
+      "no_devices": "No se encontraron contadores. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
       "invalid_host": "Introduzca una dirección IPv4 privada (por ejemplo 192.168.1.50)."
     },
     "abort": {
-      "already_configured": "Medidor ya configurado.",
+      "already_configured": "Contador ya configurado.",
       "not_supported": "Dispositivo no compatible.",
       "reconfigure_successful": "Dirección actualizada.",
-      "already_in_progress": "Este medidor ya se está configurando."
+      "already_in_progress": "Este contador ya se está configurando."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Intervalo de actualización",
-        "description": "El medidor envía una lectura aproximadamente cada segundo. Esto define con qué frecuencia Home Assistant escribe los nuevos valores; el valor predeterminado es {default} s. Cada escritura se guarda en la base de datos del historial (recorder), así que los intervalos más cortos la hacen crecer más rápido y consumen más CPU y disco. No se recomienda bajar de {recommended} s, sobre todo en tarjetas SD u otro almacenamiento flash. Los totales de energía siguen siendo exactos con cualquier intervalo. Los cambios se aplican de inmediato.",
+        "description": "El contador envía una lectura aproximadamente cada segundo. Esto define con qué frecuencia Home Assistant escribe los nuevos valores; el valor predeterminado es {default} s. Cada escritura se guarda en la base de datos del historial (recorder), así que los intervalos más cortos la hacen crecer más rápido y consumen más CPU y disco. No se recomienda bajar de {recommended} s, sobre todo en tarjetas SD u otro almacenamiento flash. Los totales de energía siguen siendo exactos con cualquier intervalo. Los cambios se aplican de inmediato.",
         "data": {
           "update_interval": "Intervalo de actualización (segundos)"
         }
