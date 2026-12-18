@@ -5,11 +5,41 @@ import json
 import math
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 
 import aiohttp
 
 FIELDS = ('power_aplus', 'power_aminus', 'energy_aplus', 'energy_aminus',
           'voltage', 'current', 'power_factor')
+ENDPOINTS = ('01', '02', '03', '04')
+# Phase each endpoint reports in `metering`; used only if the meter omits it.
+DEFAULT_PHASE = {'01': 'RST', '02': 'R', '03': 'S', '04': 'T'}
+PHASES = ('R', 'S', 'T', 'RST')
+INFO_KEYS = ('macAddr', 'model', 'serialNumber', 'fwVer', 'hwVer', 'isThreePhase', 'devId', 'is4G', 'isDisplay')
+
+
+def _number(value):
+    """Return a finite int/float, or None (bools are not numbers here)."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+        return value
+    return None
+
+
+def _flag(value):
+    """The meter sends flags as true/false or 1/0."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int) and value in (0, 1):
+        return bool(value)
+    return None
+
+
+def parse_last_comm(value):
+    """Parse the meter's 'HH:MM DD/MM/YYYY' cloud timestamp (meter local time)."""
+    try:
+        return datetime.strptime(str(value).strip(), '%H:%M %d/%m/%Y')
+    except ValueError:
+        return None
 
 
 def normalize_mac(value):
@@ -70,6 +100,18 @@ class Snapshot:
     topology: dict = field(default_factory=dict)
     modules: dict = field(default_factory=dict)
     config_seen: bool = False
+    # Per endpoint: {'polarity_inverted': bool|None, 'discovered': bool|None}.
+    endpoint_config: dict = field(default_factory=dict)
+    # Current transformer rating in A: active and pending (after reconfiguration).
+    ct_rating: int | None = None
+    ct_rating_pending: int | None = None
+    # Contracted power in W, reported on the main point of a house meter.
+    contracted_power: int | None = None
+    phases: dict = field(default_factory=dict)
+    # Connection and firmware status. Never keep SSIDs, IPs or cloud host names.
+    wifi: dict = field(default_factory=dict)
+    cloud: dict = field(default_factory=dict)
+    firmware: dict = field(default_factory=dict)
 
     def update(self, event, data):
         if event == 'info':
@@ -77,14 +119,21 @@ class Snapshot:
             if not data.get('model') or not data.get('serialNumber'):
                 raise ValueError('Not a recognized meter')
             # Keep only useful device metadata; never retain network credentials.
-            self.info = {key: data.get(key) for key in ('macAddr', 'model', 'serialNumber', 'fwVer', 'hwVer', 'isThreePhase')}
+            self.info = {key: data.get(key) for key in INFO_KEYS}
         elif event == 'device_config':
             endpoints = data.get('endpoints')
             if not isinstance(endpoints, list):
                 return
-            self.topology = {str(x['endpoint']).zfill(2): x['topology'] for x in endpoints
-                             if isinstance(x, dict) and x.get('endpoint') in (1, 2, 3, 4)
-                             and isinstance(x.get('topology'), str) and x['topology'] != 'EMPTY'}
+            valid = [x for x in endpoints if isinstance(x, dict) and x.get('endpoint') in (1, 2, 3, 4)]
+            self.topology = {str(x['endpoint']).zfill(2): x['topology'] for x in valid
+                             if isinstance(x.get('topology'), str) and x['topology'] != 'EMPTY'}
+            self.endpoint_config = {str(x['endpoint']).zfill(2): {
+                'polarity_inverted': _flag(x.get('polarityInverted')),
+                'discovered': _flag(x.get('discovered'))} for x in valid}
+            self.ct_rating = _number(data.get('ti'))
+            self.ct_rating_pending = _number(data.get('newTi'))
+            self.contracted_power = next((_number(x['contractedPower']) for x in valid
+                                          if _number(x.get('contractedPower')) is not None), None)
             self.config_seen = True
         elif event == 'metering':
             modules = data.get('modules')
@@ -92,13 +141,32 @@ class Snapshot:
                 return
             parsed = {}
             for m in modules:
-                if not isinstance(m, dict) or str(m.get('ep')) not in ('01', '02', '03', '04'):
+                if not isinstance(m, dict) or str(m.get('ep')) not in ENDPOINTS:
                     continue
-                values = {k: m[k] for k in FIELDS if isinstance(m.get(k), (int, float))
-                          and not isinstance(m[k], bool) and math.isfinite(m[k])}
+                ep = str(m['ep'])
+                if m.get('phase') in PHASES:
+                    self.phases[ep] = m['phase']
+                values = {k: m[k] for k in FIELDS if _number(m.get(k)) is not None}
                 if values:
-                    parsed[str(m['ep'])] = values
+                    parsed[ep] = values
             self.modules = parsed
+        elif event == 'wifi_connection':
+            self.wifi = {'connected': _flag(data.get('connected')),
+                         'signal_strength': _number(data.get('signalStrength'))}
+        elif event == 'aws_connection':
+            self.cloud = {'connected': _flag(data.get('connected')),
+                          'last_communication': parse_last_comm(data.get('lastComm')),
+                          'cert_download_failed': _flag(data.get('certDownloadFailed'))}
+        elif event == 'fw_update':
+            state = data.get('state')
+            self.firmware = {'state': state.lower() if isinstance(state, str) and state else None,
+                             'version': data.get('version') or None,
+                             'percentage': _number(data.get('percentage')),
+                             'attempt': _number(data.get('attempt')),
+                             'max_attempts': _number(data.get('maxAttempts'))}
+
+    def phase(self, ep):
+        return self.phases.get(ep) or DEFAULT_PHASE.get(ep)
 
     @property
     def ready(self):
@@ -126,10 +194,23 @@ ROLE_BY_TOPOLOGY = {
     'GERALBI': 'grid', 'GERAL': 'home',
     'MODULOCONSUMO': 'load', 'MODULOBI': 'bidirectional',
 }
+# A module of the same kind as the meter's main (GERAL*) point is one of its
+# phases, e.g. MODULOBI phases under a GERALBI house meter.
+MAIN_FOR_MODULE = {'MODULOBI': 'GERALBI', 'MODULOCONSUMO': 'GERAL', 'MODULOPRODUCAO': 'GERALPRODUCAO'}
+
+
+def endpoint_role(topology, ep):
+    """Role used to describe one endpoint, given the meter's whole topology."""
+    value = topology.get(ep)
+    main = MAIN_FOR_MODULE.get(value)
+    if main and main in topology.values():
+        return ROLE_BY_TOPOLOGY[main]
+    return ROLE_BY_TOPOLOGY.get(value, 'unknown')
+
 
 def meter_role(topology):
     """Classify configured points, never guess from IP or power sign."""
-    roles = {ROLE_BY_TOPOLOGY.get(value, 'unknown') for value in topology.values() if value != 'EMPTY'}
+    roles = {endpoint_role(topology, ep) for ep, value in topology.items() if value != 'EMPTY'}
     if not roles:
         return 'unknown'
     return next(iter(roles)) if len(roles) == 1 else 'mixed'

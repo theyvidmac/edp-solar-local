@@ -8,11 +8,13 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
-from .const import DOMAIN, CONF_MAC
+from .const import (
+    DOMAIN, CONF_MAC, CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL, RECOMMENDED_MIN_UPDATE_INTERVAL)
 from .protocol import Snapshot, events, keepalive, normalize_mac, probe
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
+EXPECTED_ERRORS = (ValueError, TimeoutError, aiohttp.ClientError, StopAsyncIteration, OSError)
 
 
 class Meter:
@@ -26,6 +28,11 @@ class Meter:
         self.available = True
         self.signal = f'{DOMAIN}_{entry.entry_id}'
         self.task = None
+
+    @property
+    def update_interval(self):
+        """Read live, so a changed option applies without a reload."""
+        return self.entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
 
     def notify(self):
         async_dispatcher_send(self.hass, self.signal)
@@ -48,10 +55,13 @@ class Meter:
                     if snapshot.info and normalize_mac(snapshot.info['macAddr']) != self.mac:
                         raise ValueError('Meter identity changed')
             self.snapshot = snapshot
+            if not self.available:
+                _LOGGER.info('EDP meter "%s" (%s) reconnected', self.entry.title, self.host)
             self.available = True
             self.notify()
             keep_task = asyncio.create_task(self._keepalive_loop())
-            last_meter = asyncio.get_running_loop().time()
+            loop = asyncio.get_running_loop()
+            last_meter = last_write = loop.time()
             while True:
                 kind, data = await asyncio.wait_for(anext(stream), timeout=40)
                 snapshot.update(kind, data)
@@ -59,11 +69,16 @@ class Meter:
                     raise ValueError('Meter identity changed')
                 if keep_task.done():
                     keep_task.result()
+                now = loop.time()
                 if kind == 'metering' and snapshot.ready:
-                    last_meter = asyncio.get_running_loop().time()
-                    self.notify()
-                elif asyncio.get_running_loop().time() - last_meter > 40:
+                    last_meter = now
+                elif now - last_meter > 40:
                     raise TimeoutError('No recent measurements')
+                # The meter sends a reading about every second; writing every
+                # entity that often would flood the recorder.
+                if now - last_write >= self.update_interval:
+                    last_write = now
+                    self.notify()
         finally:
             if keep_task:
                 keep_task.cancel()
@@ -71,23 +86,33 @@ class Meter:
             await stream.aclose()
 
     async def run(self):
+        """Keep the stream open forever; any failure marks the meter unavailable."""
         delay = 5
         while True:
             try:
-                self.host = self.entry.data[CONF_HOST]
                 await self._read()
-            except (ValueError, TimeoutError, aiohttp.ClientError, StopAsyncIteration, OSError):
+            except EXPECTED_ERRORS:
                 if self.available:
-                    _LOGGER.warning('EDP meter disconnected; retrying (maintenance mode may be required)')
+                    _LOGGER.warning('EDP meter "%s" (%s) disconnected; retrying (maintenance mode may be required)',
+                                    self.entry.title, self.host)
                     delay = 5
-                self.available = False
-                self.notify()
-                await asyncio.sleep(delay)
-                delay = min(delay * 2, 120)
+            except Exception:  # noqa: BLE001 - never let the loop die with stale values shown
+                _LOGGER.exception('Unexpected error reading EDP meter "%s" (%s); retrying',
+                                  self.entry.title, self.host)
+                if self.available:
+                    delay = 5
+            self.available = False
+            self.notify()
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 120)
 
 
-async def _reload_entry(hass, entry):
-    await hass.config_entries.async_reload(entry.entry_id)
+def warn_short_interval(interval):
+    if interval < RECOMMENDED_MIN_UPDATE_INTERVAL:
+        _LOGGER.warning(
+            'EDP update interval is %s s, below the recommended %s s: entity states are written '
+            'more often, which grows the recorder database faster and increases CPU and disk use',
+            interval, RECOMMENDED_MIN_UPDATE_INTERVAL)
 
 
 async def async_setup_entry(hass, entry):
@@ -98,9 +123,9 @@ async def async_setup_entry(hass, entry):
     except (ValueError, TimeoutError, aiohttp.ClientError, OSError) as exc:
         raise ConfigEntryNotReady('EDP local interface unavailable; check maintenance mode') from exc
     meter = Meter(hass, entry, snapshot)
+    warn_short_interval(meter.update_interval)
     entry.runtime_data = meter
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    entry.async_on_unload(entry.add_update_listener(_reload_entry))
     meter.task = entry.async_create_background_task(hass, meter.run(), 'EDP local stream')
     return True
 

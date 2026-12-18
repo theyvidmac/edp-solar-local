@@ -8,29 +8,29 @@
           "scan": "Cerca nella rete locale",
           "manual": "Inserisci IP manualmente"
         },
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
       },
       "discovery_confirm": {
         "title": "Contatore EDP rilevato",
-        "description": "Contatore a {host}. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Poi conferma."
+        "description": "Contatore a {host}. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Poi conferma."
       },
       "reconfigure": {
         "title": "Aggiorna indirizzo IP",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
         "data": {
           "host": "Indirizzo IP"
         }
       },
       "manual": {
         "title": "Aggiungi contatore EDP",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Inserisci l’IP privato.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Inserisci l’IP privato.",
         "data": {
           "host": "Indirizzo IP"
         }
       },
       "scan": {
         "title": "Contatori rilevati",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Scegli un contatore o Cerca di nuovo. Aggiungi ogni contatore separatamente.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Scegli un contatore o Cerca di nuovo. Aggiungi ogni contatore separatamente.",
         "data": {
           "host": "Contatore"
         }
@@ -45,13 +45,30 @@
       }
     },
     "error": {
-      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "no_devices": "Nessun contatore trovato. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "invalid_host": "Inserisci un indirizzo IPv4 privato (ad esempio 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Contatore già configurato.",
       "not_supported": "Dispositivo non supportato.",
       "reconfigure_successful": "Indirizzo aggiornato.",
-      "no_devices": "Nessun contatore trovato. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+      "already_in_progress": "Questo contatore è già in fase di configurazione."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervallo di aggiornamento",
+        "description": "Il contatore invia una lettura circa ogni secondo. Questa impostazione definisce ogni quanto Home Assistant scrive i nuovi valori; il valore predefinito è {default} s. Ogni scrittura viene salvata nel database della cronologia (recorder), quindi intervalli più brevi lo fanno crescere più in fretta e usano più CPU e disco. Sotto i {recommended} s è sconsigliato, soprattutto su schede SD o altre memorie flash. I totali di energia restano esatti con qualsiasi intervallo. Le modifiche si applicano subito.",
+        "data": {
+          "update_interval": "Intervallo di aggiornamento (secondi)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Conferma intervallo breve",
+        "description": "{interval} s è al di sotto del minimo consigliato di {recommended} s. Con più punti di misura, vengono scritti molti stati al secondo nel database della cronologia. Il database può crescere rapidamente, rallentare Home Assistant e usurare le schede SD. Valuta di escludere questi sensori dal recorder. Invia per applicarlo comunque, oppure chiudi questa finestra per mantenere l'impostazione attuale."
+      }
     }
   },
   "entity": {
@@ -59,632 +76,403 @@
       "solar_power_aplus": {
         "name": "Potenza in senso inverso"
       },
-      "solar_power_aplus_ep01": {
+      "solar_power_aplus_total": {
         "name": "Potenza in senso inverso (totale)"
       },
-      "solar_power_aplus_ep02": {
-        "name": "Potenza in senso inverso (fase R)"
-      },
-      "solar_power_aplus_ep03": {
-        "name": "Potenza in senso inverso (fase S)"
-      },
-      "solar_power_aplus_ep04": {
-        "name": "Potenza in senso inverso (fase T)"
+      "solar_power_aplus_phase": {
+        "name": "Potenza in senso inverso (fase {phase})"
       },
       "solar_power_aminus": {
         "name": "Produzione solare"
       },
-      "solar_power_aminus_ep01": {
+      "solar_power_aminus_total": {
         "name": "Produzione solare (totale)"
       },
-      "solar_power_aminus_ep02": {
-        "name": "Produzione solare (fase R)"
-      },
-      "solar_power_aminus_ep03": {
-        "name": "Produzione solare (fase S)"
-      },
-      "solar_power_aminus_ep04": {
-        "name": "Produzione solare (fase T)"
+      "solar_power_aminus_phase": {
+        "name": "Produzione solare (fase {phase})"
       },
       "solar_energy_aplus": {
         "name": "Energia in senso inverso"
       },
-      "solar_energy_aplus_ep01": {
+      "solar_energy_aplus_total": {
         "name": "Energia in senso inverso (totale)"
       },
-      "solar_energy_aplus_ep02": {
-        "name": "Energia in senso inverso (fase R)"
-      },
-      "solar_energy_aplus_ep03": {
-        "name": "Energia in senso inverso (fase S)"
-      },
-      "solar_energy_aplus_ep04": {
-        "name": "Energia in senso inverso (fase T)"
+      "solar_energy_aplus_phase": {
+        "name": "Energia in senso inverso (fase {phase})"
       },
       "solar_energy_aminus": {
         "name": "Energia solare cumulata"
       },
-      "solar_energy_aminus_ep01": {
+      "solar_energy_aminus_total": {
         "name": "Energia solare cumulata (totale)"
       },
-      "solar_energy_aminus_ep02": {
-        "name": "Energia solare cumulata (fase R)"
-      },
-      "solar_energy_aminus_ep03": {
-        "name": "Energia solare cumulata (fase S)"
-      },
-      "solar_energy_aminus_ep04": {
-        "name": "Energia solare cumulata (fase T)"
+      "solar_energy_aminus_phase": {
+        "name": "Energia solare cumulata (fase {phase})"
       },
       "solar_voltage": {
         "name": "Tensione"
       },
-      "solar_voltage_ep01": {
+      "solar_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "solar_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "solar_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "solar_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "solar_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "solar_current": {
         "name": "Corrente"
       },
-      "solar_current_ep01": {
+      "solar_current_total": {
         "name": "Corrente (totale)"
       },
-      "solar_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "solar_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "solar_current_ep04": {
-        "name": "Corrente (fase T)"
+      "solar_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "solar_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "solar_power_factor_ep01": {
+      "solar_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "solar_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
-      },
-      "solar_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
-      },
-      "solar_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "solar_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
       "grid_power_aplus": {
         "name": "Potenza prelevata dalla rete"
       },
-      "grid_power_aplus_ep01": {
+      "grid_power_aplus_total": {
         "name": "Potenza prelevata dalla rete (totale)"
       },
-      "grid_power_aplus_ep02": {
-        "name": "Potenza prelevata dalla rete (fase R)"
-      },
-      "grid_power_aplus_ep03": {
-        "name": "Potenza prelevata dalla rete (fase S)"
-      },
-      "grid_power_aplus_ep04": {
-        "name": "Potenza prelevata dalla rete (fase T)"
+      "grid_power_aplus_phase": {
+        "name": "Potenza prelevata dalla rete (fase {phase})"
       },
       "grid_power_aminus": {
         "name": "Potenza immessa in rete"
       },
-      "grid_power_aminus_ep01": {
+      "grid_power_aminus_total": {
         "name": "Potenza immessa in rete (totale)"
       },
-      "grid_power_aminus_ep02": {
-        "name": "Potenza immessa in rete (fase R)"
-      },
-      "grid_power_aminus_ep03": {
-        "name": "Potenza immessa in rete (fase S)"
-      },
-      "grid_power_aminus_ep04": {
-        "name": "Potenza immessa in rete (fase T)"
+      "grid_power_aminus_phase": {
+        "name": "Potenza immessa in rete (fase {phase})"
       },
       "grid_energy_aplus": {
         "name": "Energia prelevata dalla rete"
       },
-      "grid_energy_aplus_ep01": {
+      "grid_energy_aplus_total": {
         "name": "Energia prelevata dalla rete (totale)"
       },
-      "grid_energy_aplus_ep02": {
-        "name": "Energia prelevata dalla rete (fase R)"
-      },
-      "grid_energy_aplus_ep03": {
-        "name": "Energia prelevata dalla rete (fase S)"
-      },
-      "grid_energy_aplus_ep04": {
-        "name": "Energia prelevata dalla rete (fase T)"
+      "grid_energy_aplus_phase": {
+        "name": "Energia prelevata dalla rete (fase {phase})"
       },
       "grid_energy_aminus": {
         "name": "Energia immessa in rete"
       },
-      "grid_energy_aminus_ep01": {
+      "grid_energy_aminus_total": {
         "name": "Energia immessa in rete (totale)"
       },
-      "grid_energy_aminus_ep02": {
-        "name": "Energia immessa in rete (fase R)"
-      },
-      "grid_energy_aminus_ep03": {
-        "name": "Energia immessa in rete (fase S)"
-      },
-      "grid_energy_aminus_ep04": {
-        "name": "Energia immessa in rete (fase T)"
+      "grid_energy_aminus_phase": {
+        "name": "Energia immessa in rete (fase {phase})"
       },
       "grid_voltage": {
         "name": "Tensione"
       },
-      "grid_voltage_ep01": {
+      "grid_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "grid_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "grid_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "grid_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "grid_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "grid_current": {
         "name": "Corrente"
       },
-      "grid_current_ep01": {
+      "grid_current_total": {
         "name": "Corrente (totale)"
       },
-      "grid_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "grid_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "grid_current_ep04": {
-        "name": "Corrente (fase T)"
+      "grid_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "grid_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "grid_power_factor_ep01": {
+      "grid_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "grid_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
-      },
-      "grid_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
-      },
-      "grid_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "grid_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
       "home_power_aplus": {
         "name": "Potenza attiva positiva"
       },
-      "home_power_aplus_ep01": {
+      "home_power_aplus_total": {
         "name": "Potenza attiva positiva (totale)"
       },
-      "home_power_aplus_ep02": {
-        "name": "Potenza attiva positiva (fase R)"
-      },
-      "home_power_aplus_ep03": {
-        "name": "Potenza attiva positiva (fase S)"
-      },
-      "home_power_aplus_ep04": {
-        "name": "Potenza attiva positiva (fase T)"
+      "home_power_aplus_phase": {
+        "name": "Potenza attiva positiva (fase {phase})"
       },
       "home_power_aminus": {
         "name": "Potenza attiva negativa"
       },
-      "home_power_aminus_ep01": {
+      "home_power_aminus_total": {
         "name": "Potenza attiva negativa (totale)"
       },
-      "home_power_aminus_ep02": {
-        "name": "Potenza attiva negativa (fase R)"
-      },
-      "home_power_aminus_ep03": {
-        "name": "Potenza attiva negativa (fase S)"
-      },
-      "home_power_aminus_ep04": {
-        "name": "Potenza attiva negativa (fase T)"
+      "home_power_aminus_phase": {
+        "name": "Potenza attiva negativa (fase {phase})"
       },
       "home_energy_aplus": {
         "name": "Energia attiva positiva"
       },
-      "home_energy_aplus_ep01": {
+      "home_energy_aplus_total": {
         "name": "Energia attiva positiva (totale)"
       },
-      "home_energy_aplus_ep02": {
-        "name": "Energia attiva positiva (fase R)"
-      },
-      "home_energy_aplus_ep03": {
-        "name": "Energia attiva positiva (fase S)"
-      },
-      "home_energy_aplus_ep04": {
-        "name": "Energia attiva positiva (fase T)"
+      "home_energy_aplus_phase": {
+        "name": "Energia attiva positiva (fase {phase})"
       },
       "home_energy_aminus": {
         "name": "Energia attiva negativa"
       },
-      "home_energy_aminus_ep01": {
+      "home_energy_aminus_total": {
         "name": "Energia attiva negativa (totale)"
       },
-      "home_energy_aminus_ep02": {
-        "name": "Energia attiva negativa (fase R)"
-      },
-      "home_energy_aminus_ep03": {
-        "name": "Energia attiva negativa (fase S)"
-      },
-      "home_energy_aminus_ep04": {
-        "name": "Energia attiva negativa (fase T)"
+      "home_energy_aminus_phase": {
+        "name": "Energia attiva negativa (fase {phase})"
       },
       "home_voltage": {
         "name": "Tensione"
       },
-      "home_voltage_ep01": {
+      "home_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "home_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "home_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "home_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "home_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "home_current": {
         "name": "Corrente"
       },
-      "home_current_ep01": {
+      "home_current_total": {
         "name": "Corrente (totale)"
       },
-      "home_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "home_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "home_current_ep04": {
-        "name": "Corrente (fase T)"
+      "home_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "home_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "home_power_factor_ep01": {
+      "home_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "home_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
-      },
-      "home_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
-      },
-      "home_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "home_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
       "load_power_aplus": {
         "name": "Potenza attiva positiva"
       },
-      "load_power_aplus_ep01": {
+      "load_power_aplus_total": {
         "name": "Potenza attiva positiva (totale)"
       },
-      "load_power_aplus_ep02": {
-        "name": "Potenza attiva positiva (fase R)"
-      },
-      "load_power_aplus_ep03": {
-        "name": "Potenza attiva positiva (fase S)"
-      },
-      "load_power_aplus_ep04": {
-        "name": "Potenza attiva positiva (fase T)"
+      "load_power_aplus_phase": {
+        "name": "Potenza attiva positiva (fase {phase})"
       },
       "load_power_aminus": {
         "name": "Potenza attiva negativa"
       },
-      "load_power_aminus_ep01": {
+      "load_power_aminus_total": {
         "name": "Potenza attiva negativa (totale)"
       },
-      "load_power_aminus_ep02": {
-        "name": "Potenza attiva negativa (fase R)"
-      },
-      "load_power_aminus_ep03": {
-        "name": "Potenza attiva negativa (fase S)"
-      },
-      "load_power_aminus_ep04": {
-        "name": "Potenza attiva negativa (fase T)"
+      "load_power_aminus_phase": {
+        "name": "Potenza attiva negativa (fase {phase})"
       },
       "load_energy_aplus": {
         "name": "Energia attiva positiva"
       },
-      "load_energy_aplus_ep01": {
+      "load_energy_aplus_total": {
         "name": "Energia attiva positiva (totale)"
       },
-      "load_energy_aplus_ep02": {
-        "name": "Energia attiva positiva (fase R)"
-      },
-      "load_energy_aplus_ep03": {
-        "name": "Energia attiva positiva (fase S)"
-      },
-      "load_energy_aplus_ep04": {
-        "name": "Energia attiva positiva (fase T)"
+      "load_energy_aplus_phase": {
+        "name": "Energia attiva positiva (fase {phase})"
       },
       "load_energy_aminus": {
         "name": "Energia attiva negativa"
       },
-      "load_energy_aminus_ep01": {
+      "load_energy_aminus_total": {
         "name": "Energia attiva negativa (totale)"
       },
-      "load_energy_aminus_ep02": {
-        "name": "Energia attiva negativa (fase R)"
-      },
-      "load_energy_aminus_ep03": {
-        "name": "Energia attiva negativa (fase S)"
-      },
-      "load_energy_aminus_ep04": {
-        "name": "Energia attiva negativa (fase T)"
+      "load_energy_aminus_phase": {
+        "name": "Energia attiva negativa (fase {phase})"
       },
       "load_voltage": {
         "name": "Tensione"
       },
-      "load_voltage_ep01": {
+      "load_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "load_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "load_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "load_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "load_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "load_current": {
         "name": "Corrente"
       },
-      "load_current_ep01": {
+      "load_current_total": {
         "name": "Corrente (totale)"
       },
-      "load_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "load_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "load_current_ep04": {
-        "name": "Corrente (fase T)"
+      "load_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "load_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "load_power_factor_ep01": {
+      "load_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "load_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
-      },
-      "load_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
-      },
-      "load_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "load_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
       "bidirectional_power_aplus": {
         "name": "Potenza attiva positiva"
       },
-      "bidirectional_power_aplus_ep01": {
+      "bidirectional_power_aplus_total": {
         "name": "Potenza attiva positiva (totale)"
       },
-      "bidirectional_power_aplus_ep02": {
-        "name": "Potenza attiva positiva (fase R)"
-      },
-      "bidirectional_power_aplus_ep03": {
-        "name": "Potenza attiva positiva (fase S)"
-      },
-      "bidirectional_power_aplus_ep04": {
-        "name": "Potenza attiva positiva (fase T)"
+      "bidirectional_power_aplus_phase": {
+        "name": "Potenza attiva positiva (fase {phase})"
       },
       "bidirectional_power_aminus": {
         "name": "Potenza attiva negativa"
       },
-      "bidirectional_power_aminus_ep01": {
+      "bidirectional_power_aminus_total": {
         "name": "Potenza attiva negativa (totale)"
       },
-      "bidirectional_power_aminus_ep02": {
-        "name": "Potenza attiva negativa (fase R)"
-      },
-      "bidirectional_power_aminus_ep03": {
-        "name": "Potenza attiva negativa (fase S)"
-      },
-      "bidirectional_power_aminus_ep04": {
-        "name": "Potenza attiva negativa (fase T)"
+      "bidirectional_power_aminus_phase": {
+        "name": "Potenza attiva negativa (fase {phase})"
       },
       "bidirectional_energy_aplus": {
         "name": "Energia attiva positiva"
       },
-      "bidirectional_energy_aplus_ep01": {
+      "bidirectional_energy_aplus_total": {
         "name": "Energia attiva positiva (totale)"
       },
-      "bidirectional_energy_aplus_ep02": {
-        "name": "Energia attiva positiva (fase R)"
-      },
-      "bidirectional_energy_aplus_ep03": {
-        "name": "Energia attiva positiva (fase S)"
-      },
-      "bidirectional_energy_aplus_ep04": {
-        "name": "Energia attiva positiva (fase T)"
+      "bidirectional_energy_aplus_phase": {
+        "name": "Energia attiva positiva (fase {phase})"
       },
       "bidirectional_energy_aminus": {
         "name": "Energia attiva negativa"
       },
-      "bidirectional_energy_aminus_ep01": {
+      "bidirectional_energy_aminus_total": {
         "name": "Energia attiva negativa (totale)"
       },
-      "bidirectional_energy_aminus_ep02": {
-        "name": "Energia attiva negativa (fase R)"
-      },
-      "bidirectional_energy_aminus_ep03": {
-        "name": "Energia attiva negativa (fase S)"
-      },
-      "bidirectional_energy_aminus_ep04": {
-        "name": "Energia attiva negativa (fase T)"
+      "bidirectional_energy_aminus_phase": {
+        "name": "Energia attiva negativa (fase {phase})"
       },
       "bidirectional_voltage": {
         "name": "Tensione"
       },
-      "bidirectional_voltage_ep01": {
+      "bidirectional_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "bidirectional_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "bidirectional_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "bidirectional_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "bidirectional_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "bidirectional_current": {
         "name": "Corrente"
       },
-      "bidirectional_current_ep01": {
+      "bidirectional_current_total": {
         "name": "Corrente (totale)"
       },
-      "bidirectional_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "bidirectional_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "bidirectional_current_ep04": {
-        "name": "Corrente (fase T)"
+      "bidirectional_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "bidirectional_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "bidirectional_power_factor_ep01": {
+      "bidirectional_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "bidirectional_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
-      },
-      "bidirectional_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
-      },
-      "bidirectional_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "bidirectional_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
       "unknown_power_aplus": {
         "name": "Potenza attiva positiva"
       },
-      "unknown_power_aplus_ep01": {
+      "unknown_power_aplus_total": {
         "name": "Potenza attiva positiva (totale)"
       },
-      "unknown_power_aplus_ep02": {
-        "name": "Potenza attiva positiva (fase R)"
-      },
-      "unknown_power_aplus_ep03": {
-        "name": "Potenza attiva positiva (fase S)"
-      },
-      "unknown_power_aplus_ep04": {
-        "name": "Potenza attiva positiva (fase T)"
+      "unknown_power_aplus_phase": {
+        "name": "Potenza attiva positiva (fase {phase})"
       },
       "unknown_power_aminus": {
         "name": "Potenza attiva negativa"
       },
-      "unknown_power_aminus_ep01": {
+      "unknown_power_aminus_total": {
         "name": "Potenza attiva negativa (totale)"
       },
-      "unknown_power_aminus_ep02": {
-        "name": "Potenza attiva negativa (fase R)"
-      },
-      "unknown_power_aminus_ep03": {
-        "name": "Potenza attiva negativa (fase S)"
-      },
-      "unknown_power_aminus_ep04": {
-        "name": "Potenza attiva negativa (fase T)"
+      "unknown_power_aminus_phase": {
+        "name": "Potenza attiva negativa (fase {phase})"
       },
       "unknown_energy_aplus": {
         "name": "Energia attiva positiva"
       },
-      "unknown_energy_aplus_ep01": {
+      "unknown_energy_aplus_total": {
         "name": "Energia attiva positiva (totale)"
       },
-      "unknown_energy_aplus_ep02": {
-        "name": "Energia attiva positiva (fase R)"
-      },
-      "unknown_energy_aplus_ep03": {
-        "name": "Energia attiva positiva (fase S)"
-      },
-      "unknown_energy_aplus_ep04": {
-        "name": "Energia attiva positiva (fase T)"
+      "unknown_energy_aplus_phase": {
+        "name": "Energia attiva positiva (fase {phase})"
       },
       "unknown_energy_aminus": {
         "name": "Energia attiva negativa"
       },
-      "unknown_energy_aminus_ep01": {
+      "unknown_energy_aminus_total": {
         "name": "Energia attiva negativa (totale)"
       },
-      "unknown_energy_aminus_ep02": {
-        "name": "Energia attiva negativa (fase R)"
-      },
-      "unknown_energy_aminus_ep03": {
-        "name": "Energia attiva negativa (fase S)"
-      },
-      "unknown_energy_aminus_ep04": {
-        "name": "Energia attiva negativa (fase T)"
+      "unknown_energy_aminus_phase": {
+        "name": "Energia attiva negativa (fase {phase})"
       },
       "unknown_voltage": {
         "name": "Tensione"
       },
-      "unknown_voltage_ep01": {
+      "unknown_voltage_total": {
         "name": "Tensione (totale)"
       },
-      "unknown_voltage_ep02": {
-        "name": "Tensione (fase R)"
-      },
-      "unknown_voltage_ep03": {
-        "name": "Tensione (fase S)"
-      },
-      "unknown_voltage_ep04": {
-        "name": "Tensione (fase T)"
+      "unknown_voltage_phase": {
+        "name": "Tensione (fase {phase})"
       },
       "unknown_current": {
         "name": "Corrente"
       },
-      "unknown_current_ep01": {
+      "unknown_current_total": {
         "name": "Corrente (totale)"
       },
-      "unknown_current_ep02": {
-        "name": "Corrente (fase R)"
-      },
-      "unknown_current_ep03": {
-        "name": "Corrente (fase S)"
-      },
-      "unknown_current_ep04": {
-        "name": "Corrente (fase T)"
+      "unknown_current_phase": {
+        "name": "Corrente (fase {phase})"
       },
       "unknown_power_factor": {
         "name": "Fattore di potenza con segno"
       },
-      "unknown_power_factor_ep01": {
+      "unknown_power_factor_total": {
         "name": "Fattore di potenza con segno (totale)"
       },
-      "unknown_power_factor_ep02": {
-        "name": "Fattore di potenza con segno (fase R)"
+      "unknown_power_factor_phase": {
+        "name": "Fattore di potenza con segno (fase {phase})"
       },
-      "unknown_power_factor_ep03": {
-        "name": "Fattore di potenza con segno (fase S)"
+      "wifi_signal": {
+        "name": "Segnale Wi-Fi"
       },
-      "unknown_power_factor_ep04": {
-        "name": "Fattore di potenza con segno (fase T)"
+      "cloud_last_communication": {
+        "name": "Ultima comunicazione con il cloud EDP"
+      },
+      "firmware_update": {
+        "name": "Aggiornamento firmware"
+      },
+      "ct_rating": {
+        "name": "Portata del trasformatore di corrente"
+      },
+      "contracted_power": {
+        "name": "Potenza contrattuale"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "name": "Wi-Fi"
+      },
+      "cloud_connected": {
+        "name": "Cloud EDP"
       }
     }
   }
