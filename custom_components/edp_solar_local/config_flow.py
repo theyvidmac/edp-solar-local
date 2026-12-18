@@ -6,10 +6,14 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_NAME
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.core import callback
 from homeassistant.helpers import selector
 
-from .const import DOMAIN, CONF_MAC
+from .const import (
+    DOMAIN, CONF_MAC, CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL, MIN_UPDATE_INTERVAL,
+    MAX_UPDATE_INTERVAL, RECOMMENDED_MIN_UPDATE_INTERVAL)
 from .protocol import normalize_mac, probe, meter_role, base_url
+from . import warn_short_interval
 from .discovery import discover
 from .localization import label
 
@@ -18,6 +22,11 @@ ERRORS = (ValueError, KeyError, TimeoutError, aiohttp.ClientError, OSError)
 
 class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return EdpSolarLocalOptionsFlow()
 
     def _text(self, key):
         return label(self.hass.config.language, key)
@@ -185,3 +194,35 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id='reconfigure', data_schema=vol.Schema({
             vol.Required(CONF_HOST, default=entry.data[CONF_HOST]): str,
         }), errors=errors)
+
+
+class EdpSolarLocalOptionsFlow(config_entries.OptionsFlow):
+    """Set how often entity states are written; short intervals need confirmation."""
+
+    def _placeholders(self, **extra):
+        return {'default': str(DEFAULT_UPDATE_INTERVAL),
+                'recommended': str(RECOMMENDED_MIN_UPDATE_INTERVAL), **extra}
+
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            self._interval = int(user_input[CONF_UPDATE_INTERVAL])
+            if self._interval < RECOMMENDED_MIN_UPDATE_INTERVAL:
+                return await self.async_step_confirm_short_interval()
+            return self._save()
+        current = self.config_entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+        return self.async_show_form(step_id='init', data_schema=vol.Schema({
+            vol.Required(CONF_UPDATE_INTERVAL, default=current): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=MIN_UPDATE_INTERVAL, max=MAX_UPDATE_INTERVAL, step=1,
+                    unit_of_measurement='s', mode=selector.NumberSelectorMode.BOX)),
+        }), description_placeholders=self._placeholders())
+
+    async def async_step_confirm_short_interval(self, user_input=None):
+        if user_input is not None:
+            return self._save()
+        return self.async_show_form(step_id='confirm_short_interval', data_schema=vol.Schema({}),
+                                    description_placeholders=self._placeholders(interval=str(self._interval)))
+
+    def _save(self):
+        warn_short_interval(self._interval)
+        return self.async_create_entry(data={CONF_UPDATE_INTERVAL: self._interval})

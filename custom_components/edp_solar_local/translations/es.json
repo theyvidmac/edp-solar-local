@@ -54,6 +54,21 @@
       "no_devices": "No se encontraron medidores. En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervalo de actualización",
+        "description": "El medidor envía una lectura aproximadamente cada segundo. Esto define con qué frecuencia Home Assistant escribe los nuevos valores; el valor predeterminado es {default} s. Cada escritura se guarda en la base de datos del historial (recorder), así que los intervalos más cortos la hacen crecer más rápido y consumen más CPU y disco. No se recomienda bajar de {recommended} s, sobre todo en tarjetas SD u otro almacenamiento flash. Los totales de energía siguen siendo exactos con cualquier intervalo. Los cambios se aplican de inmediato.",
+        "data": {
+          "update_interval": "Intervalo de actualización (segundos)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Confirmar intervalo corto",
+        "description": "{interval} s está por debajo del mínimo recomendado de {recommended} s. Con varios puntos de medida, esto escribe muchos estados por segundo en la base de datos del historial. La base de datos puede crecer rápidamente, ralentizar Home Assistant y desgastar las tarjetas SD. Considere excluir estos sensores del recorder. Envíe para aplicarlo de todos modos o cierre este cuadro para mantener el ajuste actual."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "solar_power_aplus": {

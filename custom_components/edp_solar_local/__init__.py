@@ -8,7 +8,8 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
-from .const import DOMAIN, CONF_MAC
+from .const import (
+    DOMAIN, CONF_MAC, CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL, RECOMMENDED_MIN_UPDATE_INTERVAL)
 from .protocol import Snapshot, events, keepalive, normalize_mac, probe
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,6 +28,11 @@ class Meter:
         self.available = True
         self.signal = f'{DOMAIN}_{entry.entry_id}'
         self.task = None
+
+    @property
+    def update_interval(self):
+        """Read live, so a changed option applies without a reload."""
+        return self.entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
 
     def notify(self):
         async_dispatcher_send(self.hass, self.signal)
@@ -52,7 +58,8 @@ class Meter:
             self.available = True
             self.notify()
             keep_task = asyncio.create_task(self._keepalive_loop())
-            last_meter = asyncio.get_running_loop().time()
+            loop = asyncio.get_running_loop()
+            last_meter = last_write = loop.time()
             while True:
                 kind, data = await asyncio.wait_for(anext(stream), timeout=40)
                 snapshot.update(kind, data)
@@ -60,11 +67,16 @@ class Meter:
                     raise ValueError('Meter identity changed')
                 if keep_task.done():
                     keep_task.result()
+                now = loop.time()
                 if kind == 'metering' and snapshot.ready:
-                    last_meter = asyncio.get_running_loop().time()
-                    self.notify()
-                elif asyncio.get_running_loop().time() - last_meter > 40:
+                    last_meter = now
+                elif now - last_meter > 40:
                     raise TimeoutError('No recent measurements')
+                # The meter sends a reading about every second; writing every
+                # entity that often would flood the recorder.
+                if now - last_write >= self.update_interval:
+                    last_write = now
+                    self.notify()
         finally:
             if keep_task:
                 keep_task.cancel()
@@ -91,6 +103,14 @@ class Meter:
             delay = min(delay * 2, 120)
 
 
+def warn_short_interval(interval):
+    if interval < RECOMMENDED_MIN_UPDATE_INTERVAL:
+        _LOGGER.warning(
+            'EDP update interval is %s s, below the recommended %s s: entity states are written '
+            'more often, which grows the recorder database faster and increases CPU and disk use',
+            interval, RECOMMENDED_MIN_UPDATE_INTERVAL)
+
+
 async def async_setup_entry(hass, entry):
     try:
         snapshot = await probe(async_get_clientsession(hass), entry.data[CONF_HOST])
@@ -99,6 +119,7 @@ async def async_setup_entry(hass, entry):
     except (ValueError, TimeoutError, aiohttp.ClientError, OSError) as exc:
         raise ConfigEntryNotReady('EDP local interface unavailable; check maintenance mode') from exc
     meter = Meter(hass, entry, snapshot)
+    warn_short_interval(meter.update_interval)
     entry.runtime_data = meter
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     meter.task = entry.async_create_background_task(hass, meter.run(), 'EDP local stream')

@@ -54,6 +54,21 @@
       "no_devices": "Keine Zähler gefunden. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aktualisierungsintervall",
+        "description": "Der Zähler sendet etwa jede Sekunde einen Messwert. Hier wird festgelegt, wie oft Home Assistant die neuen Werte schreibt; Standard sind {default} s. Jeder Schreibvorgang wird in der Verlaufsdatenbank (Recorder) gespeichert. Kürzere Intervalle lassen sie schneller wachsen und erhöhen die CPU- und Festplattenlast. Weniger als {recommended} s wird nicht empfohlen, besonders auf SD-Karten oder anderem Flash-Speicher. Energiesummen bleiben bei jedem Intervall exakt. Änderungen gelten sofort.",
+        "data": {
+          "update_interval": "Aktualisierungsintervall (Sekunden)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Kurzes Intervall bestätigen",
+        "description": "{interval} s liegt unter dem empfohlenen Minimum von {recommended} s. Bei mehreren Messpunkten werden so viele Zustände pro Sekunde in die Verlaufsdatenbank geschrieben. Die Datenbank kann schnell wachsen, Home Assistant verlangsamen und SD-Karten abnutzen. Erwägen Sie, diese Sensoren vom Recorder auszuschließen. Senden Sie das Formular ab, um den Wert trotzdem zu übernehmen, oder schließen Sie diesen Dialog, um die aktuelle Einstellung zu behalten."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "solar_power_aplus": {

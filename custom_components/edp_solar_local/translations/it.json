@@ -54,6 +54,21 @@
       "no_devices": "Nessun contatore trovato. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervallo di aggiornamento",
+        "description": "Il contatore invia una lettura circa ogni secondo. Questa impostazione definisce ogni quanto Home Assistant scrive i nuovi valori; il valore predefinito è {default} s. Ogni scrittura viene salvata nel database della cronologia (recorder), quindi intervalli più brevi lo fanno crescere più in fretta e usano più CPU e disco. Sotto i {recommended} s è sconsigliato, soprattutto su schede SD o altre memorie flash. I totali di energia restano esatti con qualsiasi intervallo. Le modifiche si applicano subito.",
+        "data": {
+          "update_interval": "Intervallo di aggiornamento (secondi)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Conferma intervallo breve",
+        "description": "{interval} s è al di sotto del minimo consigliato di {recommended} s. Con più punti di misura, vengono scritti molti stati al secondo nel database della cronologia. Il database può crescere rapidamente, rallentare Home Assistant e usurare le schede SD. Valuta di escludere questi sensori dal recorder. Invia per applicarlo comunque, oppure chiudi questa finestra per mantenere l'impostazione attuale."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "solar_power_aplus": {

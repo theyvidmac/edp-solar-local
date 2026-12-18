@@ -54,6 +54,21 @@
       "no_devices": "Aucun compteur trouvé. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervalle de mise à jour",
+        "description": "Le compteur envoie une mesure environ chaque seconde. Ce réglage définit à quelle fréquence Home Assistant écrit les nouvelles valeurs ; la valeur par défaut est {default} s. Chaque écriture est enregistrée dans la base de données de l'historique (recorder) : des intervalles plus courts la font grossir plus vite et sollicitent davantage le processeur et le disque. Une valeur inférieure à {recommended} s est déconseillée, surtout sur carte SD ou autre stockage flash. Les totaux d'énergie restent exacts quel que soit l'intervalle. Les modifications s'appliquent immédiatement.",
+        "data": {
+          "update_interval": "Intervalle de mise à jour (secondes)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Confirmer un intervalle court",
+        "description": "{interval} s est inférieur au minimum recommandé de {recommended} s. Avec plusieurs points de mesure, cela écrit de nombreux états par seconde dans la base de données de l'historique. La base de données peut grossir rapidement, ralentir Home Assistant et user les cartes SD. Envisagez d'exclure ces capteurs du recorder. Validez pour l'appliquer malgré tout, ou fermez cette fenêtre pour conserver le réglage actuel."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "solar_power_aplus": {

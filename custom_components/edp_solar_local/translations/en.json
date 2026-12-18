@@ -54,6 +54,21 @@
       "no_devices": "No meters found. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update interval",
+        "description": "The meter sends a reading about every second. This sets how often Home Assistant writes the new values; the default is {default} s. Every write is stored in the recorder database, so shorter intervals make it grow faster and use more CPU and disk. Less than {recommended} s is not recommended, especially on SD cards or other flash storage. Energy totals stay exact at any interval. Changes apply immediately.",
+        "data": {
+          "update_interval": "Update interval (seconds)"
+        }
+      },
+      "confirm_short_interval": {
+        "title": "Confirm short update interval",
+        "description": "{interval} s is below the recommended minimum of {recommended} s. With several measuring points, this writes many states per second to the recorder database. The database can grow quickly, slow down Home Assistant and wear out SD cards. Consider excluding these sensors from the recorder. Submit to apply it anyway, or close this dialog to keep the current setting."
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "solar_power_aplus": {
