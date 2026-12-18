@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # The repository has no topics/brand assets in HACS' default checks yet.
+          ignore: brands topics
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The integration depends on the dhcp and network components; install their requirements.
+      - run: pip install aiohttp pytest-homeassistant-custom-component aiodhcpwatcher aiodiscover cached-ipaddress ifaddr
+      # Separate runs: the HA plugin blocks sockets, and the protocol test
+      # needs a local HTTP server.
+      - name: Protocol tests
+        run: python -m unittest discover -s tests -p "test_protocol.py"
+      - name: Home Assistant tests
+        run: pytest tests/ha

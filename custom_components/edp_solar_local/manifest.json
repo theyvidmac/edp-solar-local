@@ -5,6 +5,10 @@
     "@theyvidmac"
   ],
   "config_flow": true,
+  "dependencies": [
+    "dhcp",
+    "network"
+  ],
   "dhcp": [
     {
       "hostname": "edp-meter-wifi*"
@@ -18,9 +22,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/theyvidmac/edp-solar-local/issues",
   "requirements": [],
-  "version": "0.2.3-beta.1",
-  "dependencies": [
-    "dhcp",
-    "network"
-  ]
+  "version": "0.2.3-beta.1"
 }
