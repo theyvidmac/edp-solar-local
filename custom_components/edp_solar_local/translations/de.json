@@ -45,13 +45,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Zähler konnte nicht gelesen werden. Prüfen Sie die IP-Adresse. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen."
+      "cannot_connect": "Zähler konnte nicht gelesen werden. Prüfen Sie die IP-Adresse. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
+      "no_devices": "Keine Zähler gefunden. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
+      "invalid_host": "Geben Sie eine private IPv4-Adresse ein (zum Beispiel 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Zähler bereits eingerichtet.",
       "not_supported": "Gerät nicht unterstützt.",
       "reconfigure_successful": "Adresse aktualisiert.",
-      "no_devices": "Keine Zähler gefunden. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen."
+      "already_in_progress": "Dieser Zähler wird bereits eingerichtet."
     }
   },
   "options": {

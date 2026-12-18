@@ -45,13 +45,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Impossible de lire le compteur. Vérifiez l’adresse IP. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi."
+      "cannot_connect": "Impossible de lire le compteur. Vérifiez l’adresse IP. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
+      "no_devices": "Aucun compteur trouvé. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
+      "invalid_host": "Saisissez une adresse IPv4 privée (par exemple 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Compteur déjà configuré.",
       "not_supported": "Appareil non pris en charge.",
       "reconfigure_successful": "Adresse mise à jour.",
-      "no_devices": "Aucun compteur trouvé. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi."
+      "already_in_progress": "Ce compteur est déjà en cours de configuration."
     }
   },
   "options": {

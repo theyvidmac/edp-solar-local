@@ -45,13 +45,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "no_devices": "Nessun contatore trovato. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "invalid_host": "Inserisci un indirizzo IPv4 privato (ad esempio 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Contatore già configurato.",
       "not_supported": "Dispositivo non supportato.",
       "reconfigure_successful": "Indirizzo aggiornato.",
-      "no_devices": "Nessun contatore trovato. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+      "already_in_progress": "Questo contatore è già in fase di configurazione."
     }
   },
   "options": {

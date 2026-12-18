@@ -20,6 +20,14 @@ from .localization import label
 ERRORS = (ValueError, KeyError, TimeoutError, aiohttp.ClientError, OSError)
 
 
+def _valid_host(host):
+    try:
+        base_url(host)
+    except ValueError:
+        return False
+    return True
+
+
 class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
@@ -87,6 +95,8 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors['base'] = 'cannot_connect'
             else:
                 return await self._prepare_name(host, snapshot)
+        if not self._candidates:
+            errors['base'] = 'no_devices'
         options = [{'value': host, 'label': self._candidate_label(host, detail)}
                    for host, detail in sorted(self._candidates.items(), key=lambda item: (item[0] not in self._snapshots, item[0]))]
         options.append({'value': 'rescan', 'label': self._text('rescan')})
@@ -126,9 +136,9 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 property_name = user_input.get('property', '').strip()
                 title = f'{property_name} — {name}' if property_name else name
                 self._abort_if_unique_id_configured(updates={CONF_HOST: self._selected_host})
+                # The name and property only form the title; the meter is found by MAC.
                 return self.async_create_entry(title=title, data={
-                    CONF_HOST: self._selected_host, CONF_MAC: self._selected_mac,
-                    CONF_NAME: title, 'property': property_name, 'role': meter_role(snapshot.topology)})
+                    CONF_HOST: self._selected_host, CONF_MAC: self._selected_mac})
         return self.async_show_form(step_id='name', data_schema=vol.Schema({
             vol.Required(CONF_NAME, default=self._default_name(self._selected_snapshot)): str,
             vol.Optional('property'): str,
@@ -137,13 +147,16 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_manual(self, user_input=None):
         errors = {}
         if user_input is not None:
-            try:
-                host = user_input[CONF_HOST].strip()
-                snapshot = await self._validate(host)
-            except ERRORS:
-                errors['base'] = 'cannot_connect'
+            host = user_input[CONF_HOST].strip()
+            if not _valid_host(host):
+                errors['base'] = 'invalid_host'
             else:
-                return await self._prepare_name(host, snapshot)
+                try:
+                    snapshot = await self._validate(host)
+                except ERRORS:
+                    errors['base'] = 'cannot_connect'
+                else:
+                    return await self._prepare_name(host, snapshot)
         return self.async_show_form(step_id='manual', data_schema=vol.Schema({
             vol.Required(CONF_HOST): str,
         }), errors=errors)
@@ -184,13 +197,16 @@ class EdpSolarLocalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
         errors = {}
         if user_input is not None:
-            try:
-                host = user_input[CONF_HOST].strip()
-                await self._validate(host, entry.data[CONF_MAC])
-            except ERRORS:
-                errors['base'] = 'cannot_connect'
+            host = user_input[CONF_HOST].strip()
+            if not _valid_host(host):
+                errors['base'] = 'invalid_host'
             else:
-                return self.async_update_reload_and_abort(entry, data_updates={CONF_HOST: host})
+                try:
+                    await self._validate(host, entry.data[CONF_MAC])
+                except ERRORS:
+                    errors['base'] = 'cannot_connect'
+                else:
+                    return self.async_update_reload_and_abort(entry, data_updates={CONF_HOST: host})
         return self.async_show_form(step_id='reconfigure', data_schema=vol.Schema({
             vol.Required(CONF_HOST, default=entry.data[CONF_HOST]): str,
         }), errors=errors)

@@ -45,13 +45,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
+      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
+      "no_devices": "No meters found. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
+      "invalid_host": "Enter a private IPv4 address (for example 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Meter already configured.",
       "not_supported": "Unsupported device.",
       "reconfigure_successful": "Address updated.",
-      "no_devices": "No meters found. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
+      "already_in_progress": "This meter is already being set up."
     }
   },
   "options": {

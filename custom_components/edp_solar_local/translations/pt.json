@@ -45,13 +45,15 @@
       }
     },
     "error": {
-      "cannot_connect": "Não foi possível ler o medidor. Confirma o IP. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi."
+      "cannot_connect": "Não foi possível ler o medidor. Confirma o IP. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi.",
+      "no_devices": "Não foram encontrados medidores. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi.",
+      "invalid_host": "Introduza um endereço IPv4 privado (por exemplo 192.168.1.50)."
     },
     "abort": {
       "already_configured": "Medidor já configurado.",
       "not_supported": "Dispositivo não suportado.",
       "reconfigure_successful": "Endereço atualizado.",
-      "no_devices": "Não foram encontrados medidores. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi."
+      "already_in_progress": "Este medidor já está a ser configurado."
     }
   },
   "options": {
