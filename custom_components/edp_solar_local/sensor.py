@@ -1,10 +1,14 @@
-"""Expose the configured measuring points only (no duplicate aggregate)."""
-from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
-from homeassistant.const import UnitOfEnergy, UnitOfPower, UnitOfElectricPotential, UnitOfElectricCurrent
-from homeassistant.helpers.device_registry import DeviceInfo, CONNECTION_NETWORK_MAC, format_mac
-from homeassistant.helpers.dispatcher import async_dispatcher_connect
+"""Measurement sensors for the configured measuring points, plus diagnostics."""
+from collections.abc import Callable
+from dataclasses import dataclass
 
-from .const import DOMAIN
+from homeassistant.components.sensor import (
+    SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass)
+from homeassistant.const import (
+    EntityCategory, UnitOfElectricCurrent, UnitOfElectricPotential, UnitOfEnergy, UnitOfPower)
+from homeassistant.util import dt as dt_util
+
+from .entity import MeterEntity
 from .protocol import meter_role
 
 FIELDS = {
@@ -19,21 +23,53 @@ FIELDS = {
 }
 
 
+def _local_time(value):
+    """The meter reports cloud time as naive local time; assume HA's time zone."""
+    return value.replace(tzinfo=dt_util.get_default_time_zone()) if value else None
+
+
+@dataclass(frozen=True, kw_only=True)
+class DiagnosticDescription(SensorEntityDescription):
+    value_fn: Callable
+    attrs_fn: Callable | None = None
+
+
+DIAGNOSTICS = (
+    DiagnosticDescription(
+        key='wifi_signal', translation_key='wifi_signal', state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda s: s.wifi.get('signal_strength')),
+    DiagnosticDescription(
+        key='cloud_last_communication', translation_key='cloud_last_communication',
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value_fn=lambda s: _local_time(s.cloud.get('last_communication'))),
+    DiagnosticDescription(
+        key='firmware_update', translation_key='firmware_update',
+        value_fn=lambda s: s.firmware.get('state'),
+        attrs_fn=lambda s: {k: s.firmware.get(k) for k in ('version', 'percentage', 'attempt', 'max_attempts')}),
+    DiagnosticDescription(
+        key='ct_rating', translation_key='ct_rating', device_class=SensorDeviceClass.CURRENT,
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        value_fn=lambda s: s.ct_rating,
+        attrs_fn=lambda s: {'pending_rating': s.ct_rating_pending}),
+)
+
+
 async def async_setup_entry(hass, entry, async_add_entities):
     meter = entry.runtime_data
-    # The meter can send an unconfigured aggregate plus individual phases.
-    # Only expose endpoints whose topology is explicitly non-empty.
-    async_add_entities([MeterSensor(meter, ep, topology, field)
-                        for ep, topology in meter.snapshot.topology.items()
-                        for field in FIELDS])
+    # The meter also reports unconfigured endpoints, including endpoint 01, the
+    # sum of all phases. Only endpoints with a non-empty topology are exposed,
+    # so the same energy is never counted twice (see docs/decisions.md).
+    entities = [MeterSensor(meter, ep, topology, field)
+                for ep, topology in meter.snapshot.topology.items()
+                for field in FIELDS]
+    entities += [DiagnosticSensor(meter, description) for description in DIAGNOSTICS]
+    async_add_entities(entities)
 
 
-class MeterSensor(SensorEntity):
-    _attr_should_poll = False
-    _attr_has_entity_name = True
-
+class MeterSensor(MeterEntity, SensorEntity):
     def __init__(self, meter, ep, topology, field):
-        self.meter, self.ep, self.topology, self.field = meter, ep, topology, field
+        super().__init__(meter)
+        self.ep, self.topology, self.field = ep, topology, field
         self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
         role = meter_role({ep: topology})
         if role not in ('solar', 'grid', 'home', 'load', 'bidirectional'):
@@ -54,14 +90,6 @@ class MeterSensor(SensorEntity):
         if (meter.snapshot.phase(ep) in ('R', 'S', 'T')
                 and meter.snapshot.modules.get(ep, {}).get('voltage') == 0):
             self._attr_entity_registry_enabled_default = False
-        info = meter.snapshot.info
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, meter.mac)},
-            connections={(CONNECTION_NETWORK_MAC, format_mac(meter.mac))},
-            name=meter.entry.title, manufacturer='EDP', model=str(info.get('model')),
-            sw_version=info.get('fwVer'), hw_version=info.get('hwVer'),
-            serial_number=info.get('serialNumber'),
-        )
 
     @property
     def available(self):
@@ -82,5 +110,24 @@ class MeterSensor(SensorEntity):
                 'topology': snapshot.topology.get(self.ep),
                 'polarity_inverted': snapshot.endpoint_config.get(self.ep, {}).get('polarity_inverted')}
 
-    async def async_added_to_hass(self):
-        self.async_on_remove(async_dispatcher_connect(self.hass, self.meter.signal, self.async_write_ha_state))
+
+class DiagnosticSensor(MeterEntity, SensorEntity):
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, meter, description):
+        super().__init__(meter)
+        self.entity_description = description
+        self._attr_unique_id = f'{meter.mac}_{description.key}'
+
+    @property
+    def available(self):
+        return self.meter.available and self.entity_description.value_fn(self.meter.snapshot) is not None
+
+    @property
+    def native_value(self):
+        return self.entity_description.value_fn(self.meter.snapshot) if self.meter.available else None
+
+    @property
+    def extra_state_attributes(self):
+        attrs_fn = self.entity_description.attrs_fn
+        return attrs_fn(self.meter.snapshot) if attrs_fn else None

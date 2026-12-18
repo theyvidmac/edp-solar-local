@@ -13,7 +13,7 @@ from .const import (
 from .protocol import Snapshot, events, keepalive, normalize_mac, probe
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
 EXPECTED_ERRORS = (ValueError, TimeoutError, aiohttp.ClientError, StopAsyncIteration, OSError)
 
 

@@ -378,6 +378,32 @@
       },
       "unknown_power_factor_phase": {
         "default": "mdi:gauge"
+      },
+      "wifi_signal": {
+        "default": "mdi:wifi"
+      },
+      "cloud_last_communication": {
+        "default": "mdi:cloud-clock-outline"
+      },
+      "firmware_update": {
+        "default": "mdi:update"
+      },
+      "ct_rating": {
+        "default": "mdi:current-ac"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "default": "mdi:wifi",
+        "state": {
+          "off": "mdi:wifi-off"
+        }
+      },
+      "cloud_connected": {
+        "default": "mdi:cloud-check-outline",
+        "state": {
+          "off": "mdi:cloud-off-outline"
+        }
       }
     }
   }

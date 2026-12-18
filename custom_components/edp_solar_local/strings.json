@@ -448,6 +448,26 @@
       },
       "unknown_power_factor_phase": {
         "name": "Signed power factor (phase {phase})"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "cloud_last_communication": {
+        "name": "EDP cloud last communication"
+      },
+      "firmware_update": {
+        "name": "Firmware update"
+      },
+      "ct_rating": {
+        "name": "Current transformer rating"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "name": "Wi-Fi"
+      },
+      "cloud_connected": {
+        "name": "EDP cloud"
       }
     }
   }

@@ -448,6 +448,26 @@
       },
       "unknown_power_factor_phase": {
         "name": "Fator de potência (com sinal) (fase {phase})"
+      },
+      "wifi_signal": {
+        "name": "Sinal Wi-Fi"
+      },
+      "cloud_last_communication": {
+        "name": "Última comunicação com a cloud EDP"
+      },
+      "firmware_update": {
+        "name": "Atualização de firmware"
+      },
+      "ct_rating": {
+        "name": "Calibre do transformador de corrente"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "name": "Wi-Fi"
+      },
+      "cloud_connected": {
+        "name": "Cloud EDP"
       }
     }
   }

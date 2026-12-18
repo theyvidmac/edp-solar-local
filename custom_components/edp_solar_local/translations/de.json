@@ -448,6 +448,26 @@
       },
       "unknown_power_factor_phase": {
         "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
+      },
+      "wifi_signal": {
+        "name": "WLAN-Signal"
+      },
+      "cloud_last_communication": {
+        "name": "Letzte Kommunikation mit der EDP-Cloud"
+      },
+      "firmware_update": {
+        "name": "Firmware-Update"
+      },
+      "ct_rating": {
+        "name": "Nennstrom des Stromwandlers"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "name": "WLAN"
+      },
+      "cloud_connected": {
+        "name": "EDP-Cloud"
       }
     }
   }
