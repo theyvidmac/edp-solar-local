@@ -125,3 +125,11 @@ A meter with `GERALBI` is described as the **house meter (grid)**: that is its s
 **Decision.** When a meter exposes its total (an endpoint with phase `RST`, like the house meter's endpoint 01), the energy counters of its R, S and T endpoints are created disabled. Phase power, voltage, current and power factor stay enabled.
 
 **Why.** The total's import and export counters are the ones to use in the Energy dashboard. The phase counters add up to the same energy, so selecting them as well would count it twice. Users who want them can enable them. Meters without an exposed total, such as the solar meter, are not affected.
+
+### 17. The total's power factor starts disabled
+
+**Decision.** The power factor sensor of a total endpoint (phase `RST`) is created disabled. The phase power factors stay enabled.
+
+**Why.** Both reference meters report the total's power factor as 0.0 whatever the load, while each phase reports a real value. A sensor that is always 0.0 only adds noise.
+
+**Revisit if** a firmware starts reporting a real total power factor.

@@ -118,6 +118,9 @@ async def test_house_meter(hass, house_meter):
     phase_power = hass.states.get(entities[f'{HOUSE_MAC}_02_power_aminus'].entity_id)
     assert phase_power.name == 'House meter Grid export power (phase R)'
     assert entities[f'{HOUSE_MAC}_01_energy_aplus'].disabled_by is None
+    # The total's power factor is always 0.0 on the meter: disabled by default.
+    assert entities[f'{HOUSE_MAC}_01_power_factor'].disabled_by is er.RegistryEntryDisabler.INTEGRATION
+    assert entities[f'{HOUSE_MAC}_02_power_factor'].disabled_by is None
     contracted = hass.states.get(entities[f'{HOUSE_MAC}_contracted_power'].entity_id)
     assert contracted.state == '6900'
     assert contracted.name == 'House meter Contracted power'

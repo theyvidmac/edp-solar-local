@@ -104,6 +104,10 @@ class MeterSensor(MeterEntity, SensorEntity):
         if (field.startswith('energy_') and snapshot.phase(ep) in ('R', 'S', 'T')
                 and any(snapshot.phase(other) == 'RST' for other in snapshot.topology)):
             self._attr_entity_registry_enabled_default = False
+        # The meter reports the total's power factor as 0.0 regardless of load
+        # (seen on both reference meters), so it carries no information.
+        if field == 'power_factor' and snapshot.phase(ep) == 'RST':
+            self._attr_entity_registry_enabled_default = False
 
     @property
     def available(self):
