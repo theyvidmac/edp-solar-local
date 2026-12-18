@@ -119,3 +119,9 @@ The 40-second "no recent measurements" check is separate and not affected by thi
 A meter with `GERALBI` is described as the **house meter (grid)**: that is its suggested name and its type in the scan list. Its total and phase sensors are named as grid import and export, for example "Grid import power (total)" and "Grid export power (phase R)".
 
 **Why.** The reference house meter has `GERALBI` on endpoint 01 and `MODULOBI` on endpoints 02–04. Classifying each endpoint on its own labelled the meter "Mixed measuring points", and its phases "Positive/Negative active power", which hides that they measure the grid connection. A module of a different kind (for example a `MODULOPRODUCAO` circuit on a `GERAL` meter) keeps its own role, and the meter stays "Mixed".
+
+### 16. Per-phase energy counters start disabled when the total is exposed
+
+**Decision.** When a meter exposes its total (an endpoint with phase `RST`, like the house meter's endpoint 01), the energy counters of its R, S and T endpoints are created disabled. Phase power, voltage, current and power factor stay enabled.
+
+**Why.** The total's import and export counters are the ones to use in the Energy dashboard. The phase counters add up to the same energy, so selecting them as well would count it twice. Users who want them can enable them. Meters without an exposed total, such as the solar meter, are not affected.

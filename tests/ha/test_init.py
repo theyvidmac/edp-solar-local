@@ -109,6 +109,10 @@ async def test_house_meter(hass, house_meter):
     assert sum(uid.startswith(f'{HOUSE_MAC}_0') for uid in entities) == 28
     total = hass.states.get(entities[f'{HOUSE_MAC}_01_power_aplus'].entity_id)
     assert total.name == 'House meter Grid import power (total)'
+    phase = hass.states.get(entities[f'{HOUSE_MAC}_02_energy_aminus'].entity_id)
+    assert phase is None  # phase energy counters start disabled when a total exists
+    assert entities[f'{HOUSE_MAC}_02_energy_aminus'].disabled_by is er.RegistryEntryDisabler.INTEGRATION
     phase_power = hass.states.get(entities[f'{HOUSE_MAC}_02_power_aminus'].entity_id)
     assert phase_power.name == 'House meter Grid export power (phase R)'
+    assert entities[f'{HOUSE_MAC}_01_energy_aplus'].disabled_by is None
     assert await hass.config_entries.async_unload(entry.entry_id)

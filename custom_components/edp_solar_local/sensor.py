@@ -90,6 +90,13 @@ class MeterSensor(MeterEntity, SensorEntity):
         if (meter.snapshot.phase(ep) in ('R', 'S', 'T')
                 and meter.snapshot.modules.get(ep, {}).get('voltage') == 0):
             self._attr_entity_registry_enabled_default = False
+        # When the meter's total (R+S+T) is exposed, it is the counter to use in
+        # the Energy dashboard; per-phase energy counters start disabled so they
+        # are not picked by mistake and counted twice.
+        snapshot = meter.snapshot
+        if (field.startswith('energy_') and snapshot.phase(ep) in ('R', 'S', 'T')
+                and any(snapshot.phase(other) == 'RST' for other in snapshot.topology)):
+            self._attr_entity_registry_enabled_default = False
 
     @property
     def available(self):
