@@ -8,13 +8,14 @@ from .const import DOMAIN
 from .protocol import meter_role
 
 FIELDS = {
-    'power_aplus': ('Positive active power', SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
-    'power_aminus': ('Negative active power', SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
-    'energy_aplus': ('Positive active energy', SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
-    'energy_aminus': ('Negative active energy', SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
-    'voltage': ('Voltage', SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT, SensorStateClass.MEASUREMENT),
-    'current': ('Current', SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE, SensorStateClass.MEASUREMENT),
-    'power_factor': ('Signed power factor', None, None, SensorStateClass.MEASUREMENT),
+    'power_aplus': (SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
+    'power_aminus': (SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
+    'energy_aplus': (SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
+    'energy_aminus': (SensorDeviceClass.ENERGY, UnitOfEnergy.KILO_WATT_HOUR, SensorStateClass.TOTAL_INCREASING),
+    'voltage': (SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT, SensorStateClass.MEASUREMENT),
+    'current': (SensorDeviceClass.CURRENT, UnitOfElectricCurrent.AMPERE, SensorStateClass.MEASUREMENT),
+    # Signed: the sign shows the direction, so no percentage conversion.
+    'power_factor': (SensorDeviceClass.POWER_FACTOR, None, SensorStateClass.MEASUREMENT),
 }
 
 
@@ -33,7 +34,7 @@ class MeterSensor(SensorEntity):
 
     def __init__(self, meter, ep, topology, field):
         self.meter, self.ep, self.topology, self.field = meter, ep, topology, field
-        name, self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
+        self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
         role = meter_role({ep: topology})
         if role not in ('solar', 'grid', 'home', 'load', 'bidirectional'):
             role = 'unknown'
@@ -47,6 +48,12 @@ class MeterSensor(SensorEntity):
                 self._attr_translation_key += '_phase'
                 self._attr_translation_placeholders = {'phase': phase}
         self._attr_unique_id = f'{meter.mac}_{ep}_{field}'
+        # A phase with no voltage at setup is not wired (for example a single-phase
+        # inverter on a three-phase meter): keep its always-zero sensors disabled.
+        # This only sets the default for new entities; users can enable them.
+        if (meter.snapshot.phase(ep) in ('R', 'S', 'T')
+                and meter.snapshot.modules.get(ep, {}).get('voltage') == 0):
+            self._attr_entity_registry_enabled_default = False
         info = meter.snapshot.info
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, meter.mac)},
