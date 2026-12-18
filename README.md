@@ -4,7 +4,13 @@ Independent, unofficial Home Assistant custom integration maintained by [@theyvi
 
 ## Experimental beta
 
-Known real-device evidence: model 4002, firmware 3.6.0, hardware 1.2, live `metering`, `info` and `device_config` SSE events. Installation and DHCP discovery were validated in Home Assistant with the initial beta; the new role-aware configuration and runtime still require live testing. The local interface may require physical activation according to the device manual. On model 4002, the only model confirmed so far, press and hold the external black button. The LED turns off, then blinks once, then blinks **twice**: release the button only after it blinks twice. Releasing earlier did not open the interface. Other models may use a different procedure; check the device manual. Then scan again or retry. Do not remove electrical covers, perform a reset or change Wi-Fi settings. Other models may use a different procedure; consult the manual. This button also enables pairing mode on some models. Do not reset or modify the meter. Keepalive is sent every 30 seconds only after identity and metering data are verified. No credentials, port forwarding or cloud service required. Continuous operation and other firmware versions are unverified.
+This integration is still an experimental beta. It has been tested on two meters, both model 4002 (firmware 3.6.0, hardware 1.2): a solar production meter and a house meter at the grid connection, on Home Assistant 2026.12. Setup, DHCP discovery, live readings, diagnostics and reconnection after a dropped connection were verified. Other models and firmware versions are untested.
+
+### Activating the local interface
+
+The meter's local interface may stay closed until it is activated with the external black button. On model 4002, press and hold the button: the LED turns off, then blinks once, then blinks **twice**. Release it only after it blinks twice; releasing earlier did not open the interface. Other models may use a different procedure, so check the device manual. On some models the same button also starts pairing mode. Then scan again or retry the setup.
+
+Do not remove electrical covers, reset the meter or change its Wi-Fi settings. No credentials, port forwarding or cloud service are needed. The integration sends a keepalive every 30 seconds, and only after it has verified the meter's identity and readings.
 
 ## Install via HACS
 
