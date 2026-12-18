@@ -14,7 +14,48 @@ Discovery checks HA's DHCP cache and, on explicit request, up to 512 local IPv4 
 
 ## Sensors
 
-Only configured non-empty measuring points are exposed to avoid duplicate unconfigured aggregates. Positive/negative energy in kWh, positive/negative power in W, voltage, current, signed power factor. Map the correct energy counters in the Energy dashboard after checking the device topology. On the observed production meter, EP04 negative power/energy is production. Do not assume that direction on every installation. Consumption and surplus derived sensors are not included yet; they require validated readings from the grid meter. Changes in measuring-point topology may require an integration reload.
+Each configured measuring point (endpoint) gets these sensors:
+- positive and negative active power (W)
+- positive and negative active energy (kWh)
+- voltage, current and signed power factor
+
+Unconfigured endpoints are not exposed. Endpoint 01 is usually unconfigured; it is the sum of the three phases, so exposing it would double-count energy. When several endpoints are exposed, names end with the phase the meter reports ("phase R/S/T" or "total").
+
+Notes:
+- **Unwired phases start disabled.** A phase reading 0 V when the meter is added (for example the two unused phases of a single-phase inverter on a three-phase meter) has its sensors disabled by default. Enable them in the entity settings if needed.
+- **Updates every 10 seconds by default.** The meter streams a reading about every second; states are written at most every 10 seconds to spare the recorder. Change it under **Configure** on the integration (1–300 s, applies immediately). Values below 5 s need confirmation and log a warning: they make the recorder database grow much faster and can wear out SD cards.
+- **Energy dashboard: check the direction first.** On the observed production meter, negative power and energy are production, but do not assume that on every installation. Each sensor's `polarity_inverted` attribute shows whether the meter inverts that endpoint.
+- **Not included yet:** consumption and surplus sensors derived from the grid meter, because they need validated grid-meter readings.
+- **Topology changes** may need an integration reload.
+
+## Diagnostics
+
+Each meter also has diagnostic entities. Each one is unavailable while the meter does not report it.
+- **Wi-Fi:** connected, plus signal strength (0–3 bars).
+- **EDP cloud:** connected, plus the time of the last communication.
+- **Firmware update:** state, with version and progress as attributes.
+- **Current transformer rating:** in A.
+
+SSIDs, IP addresses and cloud host names are never stored.
+
+## Documentation
+
+- [Design decisions](docs/decisions.md): why endpoints are hidden, how phases are named, polarity, update rate, privacy.
+- [Observed protocol](docs/protocol.md): HTTP paths and SSE events of the local interface.
+
+## Development
+
+Protocol tests need only Python 3.13+ and aiohttp:
+
+```bash
+python -m unittest discover -s tests -p "test_protocol.py"
+```
+
+The Home Assistant tests also need `pytest-homeassistant-custom-component` plus the requirements of HA's `dhcp` and `network` components (see `.github/workflows/validate.yml`):
+
+```bash
+pytest tests/ha
+```
 
 ## License
 
