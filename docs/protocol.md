@@ -56,7 +56,7 @@ Two reference devices were captured, both model 4002, firmware 3.6.0:
 | Solar production meter | `EMPTY`, but still carries the sum of R, S and T | `MODULOPRODUCAO` |
 | House (grid) meter | `GERALBI`, with `contractedPower` | `MODULOBI` |
 
-The house meter's local interface stayed closed until its black button was held until the LED blinked twice. The first blink was not enough.
+The house meter's local interface opened only when its black button was held through the whole LED sequence: the LED turns off, blinks once, then blinks twice, and the button is released after it blinks twice. Releasing earlier did not open it.
 
 ### Sample (values changed)
 

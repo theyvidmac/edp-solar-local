@@ -8,29 +8,29 @@
           "scan": "Im lokalen Netzwerk suchen",
           "manual": "IP-Adresse manuell eingeben"
         },
-        "description": "Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen."
+        "description": "Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen."
       },
       "discovery_confirm": {
         "title": "EDP-Zähler erkannt",
-        "description": "Zähler unter {host}. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Anschließend bestätigen."
+        "description": "Zähler unter {host}. Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Anschließend bestätigen."
       },
       "reconfigure": {
         "title": "IP-Adresse aktualisieren",
-        "description": "Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
+        "description": "Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
         "data": {
           "host": "IP-Adresse"
         }
       },
       "manual": {
         "title": "EDP-Zähler hinzufügen",
-        "description": "Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Geben Sie die private IP-Adresse ein.",
+        "description": "Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Geben Sie die private IP-Adresse ein.",
         "data": {
           "host": "IP-Adresse"
         }
       },
       "scan": {
         "title": "Erkannte Zähler",
-        "description": "Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Wählen Sie einen Zähler oder Erneut suchen. Fügen Sie jeden Zähler einzeln hinzu.",
+        "description": "Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen. Wählen Sie einen Zähler oder Erneut suchen. Fügen Sie jeden Zähler einzeln hinzu.",
         "data": {
           "host": "Zähler"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Zähler konnte nicht gelesen werden. Prüfen Sie die IP-Adresse. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
-      "no_devices": "Keine Zähler gefunden. Aktivieren Sie bei kompatiblen Modellen die lokale Schnittstelle mit der äußeren schwarzen Taste für etwa 10 Sekunden gemäß Gerätehandbuch. Die Dauer ist modellabhängig. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
+      "cannot_connect": "Zähler konnte nicht gelesen werden. Prüfen Sie die IP-Adresse. Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
+      "no_devices": "Keine Zähler gefunden. Um die lokale Schnittstelle beim Modell 4002 zu aktivieren, halten Sie die äußere schwarze Taste gedrückt: Die LED erlischt, blinkt einmal und dann zweimal. Lassen Sie die Taste erst los, nachdem sie zweimal geblinkt hat. Bei anderen Modellen kann es abweichen: Siehe Gerätehandbuch. Setzen Sie das Gerät nicht zurück, öffnen Sie den Schaltschrank nicht und ändern Sie keine WLAN-Einstellungen.",
       "invalid_host": "Geben Sie eine private IPv4-Adresse ein (zum Beispiel 192.168.1.50)."
     },
     "abort": {

@@ -8,29 +8,29 @@
           "scan": "Rechercher sur le réseau local",
           "manual": "Saisir l’adresse IP manuellement"
         },
-        "description": "Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi."
+        "description": "Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi."
       },
       "discovery_confirm": {
         "title": "Compteur EDP détecté",
-        "description": "Compteur à {host}. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Puis confirmez."
+        "description": "Compteur à {host}. Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Puis confirmez."
       },
       "reconfigure": {
         "title": "Mettre à jour l’adresse IP",
-        "description": "Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
+        "description": "Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
         "data": {
           "host": "Adresse IP"
         }
       },
       "manual": {
         "title": "Ajouter un compteur EDP",
-        "description": "Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Saisissez l’adresse IP privée.",
+        "description": "Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Saisissez l’adresse IP privée.",
         "data": {
           "host": "Adresse IP"
         }
       },
       "scan": {
         "title": "Compteurs détectés",
-        "description": "Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Choisissez un compteur ou Rechercher à nouveau. Ajoutez chaque compteur séparément.",
+        "description": "Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi. Choisissez un compteur ou Rechercher à nouveau. Ajoutez chaque compteur séparément.",
         "data": {
           "host": "Compteur"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Impossible de lire le compteur. Vérifiez l’adresse IP. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
-      "no_devices": "Aucun compteur trouvé. Sur les modèles compatibles, activez l’interface locale avec le bouton noir extérieur pendant environ 10 secondes, conformément au manuel. La durée varie selon le modèle ; ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
+      "cannot_connect": "Impossible de lire le compteur. Vérifiez l’adresse IP. Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
+      "no_devices": "Aucun compteur trouvé. Pour activer l’interface locale sur le modèle 4002, maintenez le bouton noir extérieur enfoncé : le voyant s’éteint, clignote une fois, puis clignote deux fois. Relâchez le bouton seulement après qu’il a clignoté deux fois. Sur d’autres modèles, la procédure peut différer : consultez le manuel de l’appareil. Ne réinitialisez pas le compteur, n’ouvrez pas le tableau et ne modifiez pas le Wi-Fi.",
       "invalid_host": "Saisissez une adresse IPv4 privée (par exemple 192.168.1.50)."
     },
     "abort": {

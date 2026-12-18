@@ -8,29 +8,29 @@
           "scan": "Procurar na rede local",
           "manual": "Introduzir IP manualmente"
         },
-        "description": "Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi."
+        "description": "Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi."
       },
       "discovery_confirm": {
         "title": "Medidor EDP encontrado",
-        "description": "Medidor em {host}. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi. Depois confirma."
+        "description": "Medidor em {host}. Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi. Depois confirma."
       },
       "reconfigure": {
         "title": "Atualizar endereço IP",
-        "description": "Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi.",
+        "description": "Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi.",
         "data": {
           "host": "Endereço IP"
         }
       },
       "manual": {
         "title": "Adicionar medidor EDP",
-        "description": "Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi. Introduz o IP privado.",
+        "description": "Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi. Introduz o IP privado.",
         "data": {
           "host": "Endereço IP"
         }
       },
       "scan": {
         "title": "Medidores encontrados",
-        "description": "Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi. Escolhe um medidor ou Pesquisa novamente. Adiciona cada medidor separadamente.",
+        "description": "Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi. Escolhe um medidor ou Pesquisa novamente. Adiciona cada medidor separadamente.",
         "data": {
           "host": "Medidor"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Não foi possível ler o medidor. Confirma o IP. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi.",
-      "no_devices": "Não foram encontrados medidores. Nos modelos compatíveis, ativa a interface local através do botão preto exterior durante cerca de 10 segundos, de acordo com o manual do equipamento. Os tempos variam consoante o modelo; não faças reset, não abras o quadro nem alteres o Wi-Fi.",
+      "cannot_connect": "Não foi possível ler o medidor. Confirma o IP. Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi.",
+      "no_devices": "Não foram encontrados medidores. Para ativar a interface local no modelo 4002, mantém premido o botão preto exterior: o LED apaga-se, pisca uma vez e depois pisca duas vezes. Só larga o botão depois de piscar duas vezes. Noutros modelos pode ser diferente: consulta o manual do equipamento. Não faças reset, não abras o quadro nem alteres o Wi-Fi.",
       "invalid_host": "Introduza um endereço IPv4 privado (por exemplo 192.168.1.50)."
     },
     "abort": {

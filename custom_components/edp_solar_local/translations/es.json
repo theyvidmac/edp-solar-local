@@ -8,29 +8,29 @@
           "scan": "Buscar en la red local",
           "manual": "Introducir IP manualmente"
         },
-        "description": "En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi."
+        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi."
       },
       "discovery_confirm": {
         "title": "Medidor EDP encontrado",
-        "description": "Medidor en {host}. En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Después confirma."
+        "description": "Medidor en {host}. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Después confirma."
       },
       "reconfigure": {
         "title": "Actualizar dirección IP",
-        "description": "En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
+        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
         "data": {
           "host": "Dirección IP"
         }
       },
       "manual": {
         "title": "Añadir medidor EDP",
-        "description": "En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Introduce la IP privada.",
+        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Introduce la IP privada.",
         "data": {
           "host": "Dirección IP"
         }
       },
       "scan": {
         "title": "Medidores encontrados",
-        "description": "En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Elige un medidor o Buscar de nuevo. Añade cada medidor por separado.",
+        "description": "Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi. Elige un medidor o Buscar de nuevo. Añade cada medidor por separado.",
         "data": {
           "host": "Medidor"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "No se pudo leer el medidor. Comprueba la IP. En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
-      "no_devices": "No se encontraron medidores. En modelos compatibles, activa la interfaz local con el botón negro exterior durante unos 10 segundos, según el manual del dispositivo. Los tiempos varían según el modelo; no restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
+      "cannot_connect": "No se pudo leer el medidor. Comprueba la IP. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
+      "no_devices": "No se encontraron medidores. Para activar la interfaz local en el modelo 4002, mantén pulsado el botón negro exterior: el LED se apaga, parpadea una vez y después parpadea dos veces. Suelta el botón solo después de que parpadee dos veces. En otros modelos puede ser distinto: consulta el manual del dispositivo. No restablezcas el dispositivo, abras el cuadro ni cambies la red Wi-Fi.",
       "invalid_host": "Introduzca una dirección IPv4 privada (por ejemplo 192.168.1.50)."
     },
     "abort": {

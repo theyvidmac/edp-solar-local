@@ -8,29 +8,29 @@
           "scan": "Discover on local network",
           "manual": "Enter IP manually"
         },
-        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings."
+        "description": "To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings."
       },
       "discovery_confirm": {
         "title": "EDP meter discovered",
-        "description": "Meter at {host}. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Then confirm."
+        "description": "Meter at {host}. To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings. Then confirm."
       },
       "reconfigure": {
         "title": "Update IP address",
-        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
+        "description": "To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings.",
         "data": {
           "host": "IP address"
         }
       },
       "manual": {
         "title": "Add EDP meter",
-        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Enter the private IP address.",
+        "description": "To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings. Enter the private IP address.",
         "data": {
           "host": "IP address"
         }
       },
       "scan": {
         "title": "Discovered meters",
-        "description": "On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings. Choose a meter or Scan again. Add each meter separately.",
+        "description": "To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings. Choose a meter or Scan again. Add each meter separately.",
         "data": {
           "host": "Meter"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Unable to read meter. Check the IP. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
-      "no_devices": "No meters found. On compatible models, activate the local interface using the external black button for about 10 seconds, as described in the device manual. Button timings vary; do not reset the device, open the panel or change Wi-Fi settings.",
+      "cannot_connect": "Unable to read meter. Check the IP. To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings.",
+      "no_devices": "No meters found. To activate the local interface on model 4002, press and hold the external black button: the LED turns off, then blinks once, then blinks twice. Release the button only after it blinks twice. Other models may differ: check the device manual. Do not reset the device, open the panel or change Wi-Fi settings.",
       "invalid_host": "Enter a private IPv4 address (for example 192.168.1.50)."
     },
     "abort": {

@@ -8,29 +8,29 @@
           "scan": "Cerca nella rete locale",
           "manual": "Inserisci IP manualmente"
         },
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi."
       },
       "discovery_confirm": {
         "title": "Contatore EDP rilevato",
-        "description": "Contatore a {host}. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Poi conferma."
+        "description": "Contatore a {host}. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Poi conferma."
       },
       "reconfigure": {
         "title": "Aggiorna indirizzo IP",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
         "data": {
           "host": "Indirizzo IP"
         }
       },
       "manual": {
         "title": "Aggiungi contatore EDP",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Inserisci l’IP privato.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Inserisci l’IP privato.",
         "data": {
           "host": "Indirizzo IP"
         }
       },
       "scan": {
         "title": "Contatori rilevati",
-        "description": "Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Scegli un contatore o Cerca di nuovo. Aggiungi ogni contatore separatamente.",
+        "description": "Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi. Scegli un contatore o Cerca di nuovo. Aggiungi ogni contatore separatamente.",
         "data": {
           "host": "Contatore"
         }
@@ -45,8 +45,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
-      "no_devices": "Nessun contatore trovato. Nei modelli compatibili, attiva l’interfaccia locale con il pulsante nero esterno per circa 10 secondi, secondo il manuale del dispositivo. I tempi variano in base al modello; non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "cannot_connect": "Impossibile leggere il contatore. Verifica l’IP. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
+      "no_devices": "Nessun contatore trovato. Per attivare l’interfaccia locale sul modello 4002, tieni premuto il pulsante nero esterno: il LED si spegne, lampeggia una volta e poi lampeggia due volte. Rilascia il pulsante solo dopo che ha lampeggiato due volte. Su altri modelli può essere diverso: consulta il manuale del dispositivo. Non ripristinare il dispositivo, non aprire il quadro e non modificare il Wi-Fi.",
       "invalid_host": "Inserisci un indirizzo IPv4 privato (ad esempio 192.168.1.50)."
     },
     "abort": {
