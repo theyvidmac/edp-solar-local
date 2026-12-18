@@ -105,6 +105,8 @@ class Snapshot:
     # Current transformer rating in A: active and pending (after reconfiguration).
     ct_rating: int | None = None
     ct_rating_pending: int | None = None
+    # Contracted power in W, reported on the main point of a house meter.
+    contracted_power: int | None = None
     phases: dict = field(default_factory=dict)
     # Connection and firmware status. Never keep SSIDs, IPs or cloud host names.
     wifi: dict = field(default_factory=dict)
@@ -130,6 +132,8 @@ class Snapshot:
                 'discovered': _flag(x.get('discovered'))} for x in valid}
             self.ct_rating = _number(data.get('ti'))
             self.ct_rating_pending = _number(data.get('newTi'))
+            self.contracted_power = next((_number(x['contractedPower']) for x in valid
+                                          if _number(x.get('contractedPower')) is not None), None)
             self.config_seen = True
         elif event == 'metering':
             modules = data.get('modules')

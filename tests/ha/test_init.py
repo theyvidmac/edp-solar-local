@@ -52,6 +52,7 @@ async def test_entities(hass, mock_meter):
     assert hass.states.get(entities[f'{MAC}_wifi_connected'].entity_id).state == STATE_ON
     last = hass.states.get(entities[f'{MAC}_cloud_last_communication'].entity_id).state
     assert last.startswith('2026-12-18')
+    assert f'{MAC}_contracted_power' not in entities  # the solar meter does not report it
     for entity in entities.values():
         if '_0' not in entity.unique_id:
             assert entity.entity_category == 'diagnostic'
@@ -115,4 +116,7 @@ async def test_house_meter(hass, house_meter):
     phase_power = hass.states.get(entities[f'{HOUSE_MAC}_02_power_aminus'].entity_id)
     assert phase_power.name == 'House meter Grid export power (phase R)'
     assert entities[f'{HOUSE_MAC}_01_energy_aplus'].disabled_by is None
+    contracted = hass.states.get(entities[f'{HOUSE_MAC}_contracted_power'].entity_id)
+    assert contracted.state == '6900'
+    assert contracted.name == 'House meter Contracted power'
     assert await hass.config_entries.async_unload(entry.entry_id)

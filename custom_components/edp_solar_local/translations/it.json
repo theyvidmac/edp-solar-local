@@ -462,6 +462,9 @@
       },
       "ct_rating": {
         "name": "Portata del trasformatore di corrente"
+      },
+      "contracted_power": {
+        "name": "Potenza contrattuale"
       }
     },
     "binary_sensor": {

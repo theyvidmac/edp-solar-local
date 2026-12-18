@@ -35,6 +35,7 @@ Each meter also has diagnostic entities. Each one is unavailable while the meter
 - **EDP cloud:** connected, plus the time of the last communication.
 - **Firmware update:** state, with version and progress as attributes.
 - **Current transformer rating:** in A.
+- **Contracted power:** in W, on house meters that report it.
 
 SSIDs, IP addresses and cloud host names are never stored.
 

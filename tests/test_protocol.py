@@ -49,6 +49,11 @@ class ProtocolTests(unittest.TestCase):
             s.update(k,v)
         self.assertEqual(s.info['devId'],'020000000001')
         self.assertEqual(s.ct_rating,60)
+        self.assertIsNone(s.contracted_power)
+        s.update('device_config',{'endpoints':[{'endpoint':1,'topology':'GERALBI','contractedPower':6900},
+                                               {'endpoint':2,'topology':'MODULOBI'}]})
+        self.assertEqual(s.contracted_power,6900)
+        s.update('device_config',CONFIG)
         self.assertEqual(s.endpoint_config['04'],{'polarity_inverted':False,'discovered':True})
         self.assertEqual(s.phase('04'),'T')
         self.assertEqual(s.phase('02'),'R')  # default when the meter has not reported it

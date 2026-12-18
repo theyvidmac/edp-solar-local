@@ -462,6 +462,9 @@
       },
       "ct_rating": {
         "name": "Current transformer rating"
+      },
+      "contracted_power": {
+        "name": "Contracted power"
       }
     },
     "binary_sensor": {

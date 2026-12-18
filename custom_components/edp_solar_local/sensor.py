@@ -52,6 +52,11 @@ DIAGNOSTICS = (
         value_fn=lambda s: s.ct_rating,
         attrs_fn=lambda s: {'pending_rating': s.ct_rating_pending}),
 )
+# Only created when the meter reports it (house meters); device_config always
+# arrives before the first reading, so presence at setup is reliable.
+CONTRACTED_POWER = DiagnosticDescription(
+    key='contracted_power', translation_key='contracted_power', device_class=SensorDeviceClass.POWER,
+    native_unit_of_measurement=UnitOfPower.WATT, value_fn=lambda s: s.contracted_power)
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -63,6 +68,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 for ep, topology in meter.snapshot.topology.items()
                 for field in FIELDS]
     entities += [DiagnosticSensor(meter, description) for description in DIAGNOSTICS]
+    if meter.snapshot.contracted_power is not None:
+        entities.append(DiagnosticSensor(meter, CONTRACTED_POWER))
     async_add_entities(entities)
 
 

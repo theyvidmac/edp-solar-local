@@ -462,6 +462,9 @@
       },
       "ct_rating": {
         "name": "Calibre du transformateur de courant"
+      },
+      "contracted_power": {
+        "name": "Puissance souscrite"
       }
     },
     "binary_sensor": {

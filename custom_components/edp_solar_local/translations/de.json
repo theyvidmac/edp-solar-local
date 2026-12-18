@@ -462,6 +462,9 @@
       },
       "ct_rating": {
         "name": "Nennstrom des Stromwandlers"
+      },
+      "contracted_power": {
+        "name": "Vertragsleistung"
       }
     },
     "binary_sensor": {

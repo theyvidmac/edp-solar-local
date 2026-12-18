@@ -390,6 +390,9 @@
       },
       "ct_rating": {
         "default": "mdi:current-ac"
+      },
+      "contracted_power": {
+        "default": "mdi:gauge"
       }
     },
     "binary_sensor": {
