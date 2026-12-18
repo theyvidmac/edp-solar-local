@@ -74,8 +74,19 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(s.phase('02'),'R')
 
     def test_role_detection(self):
-        for topology, expected in [({'04':'MODULOPRODUCAO'}, 'solar'), ({'01':'GERALBI'}, 'grid'), ({'02':'GERAL'}, 'home'), ({'02':'MODULOCONSUMO'}, 'load'), ({'02':'MODULOBI'}, 'bidirectional'), ({'01':'EMPTY'}, 'unknown'), ({'02':'GERAL','04':'MODULOPRODUCAO'}, 'mixed'), ({'02':'UNRECOGNIZED'}, 'unknown')]:
+        for topology, expected in [({'04':'MODULOPRODUCAO'}, 'solar'), ({'01':'GERALBI'}, 'grid'), ({'02':'GERAL'}, 'home'), ({'02':'MODULOCONSUMO'}, 'load'), ({'02':'MODULOBI'}, 'bidirectional'), ({'01':'EMPTY'}, 'unknown'), ({'02':'GERAL','04':'MODULOPRODUCAO'}, 'mixed'), ({'02':'UNRECOGNIZED'}, 'unknown'),
+                                   # House meter: grid total plus its bidirectional phases.
+                                   ({'01':'GERALBI','02':'MODULOBI','03':'MODULOBI','04':'MODULOBI'}, 'grid'),
+                                   ({'01':'GERAL','02':'MODULOCONSUMO'}, 'home'),
+                                   ({'01':'GERALBI','02':'MODULOCONSUMO'}, 'mixed')]:
             self.assertEqual(protocol.meter_role(topology), expected)
+
+    def test_endpoint_role(self):
+        house = {'01':'GERALBI','02':'MODULOBI','03':'MODULOBI','04':'MODULOBI'}
+        self.assertEqual([protocol.endpoint_role(house, ep) for ep in house], ['grid'] * 4)
+        # A module of another kind keeps its own role.
+        self.assertEqual(protocol.endpoint_role({'01':'GERAL','04':'MODULOPRODUCAO'}, '04'), 'solar')
+        self.assertEqual(protocol.endpoint_role({'02':'MODULOBI'}, '02'), 'bidirectional')
 
     def test_missing_data(self):
         s=protocol.Snapshot()

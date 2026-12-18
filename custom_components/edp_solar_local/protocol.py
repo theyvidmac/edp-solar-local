@@ -190,10 +190,23 @@ ROLE_BY_TOPOLOGY = {
     'GERALBI': 'grid', 'GERAL': 'home',
     'MODULOCONSUMO': 'load', 'MODULOBI': 'bidirectional',
 }
+# A module of the same kind as the meter's main (GERAL*) point is one of its
+# phases, e.g. MODULOBI phases under a GERALBI house meter.
+MAIN_FOR_MODULE = {'MODULOBI': 'GERALBI', 'MODULOCONSUMO': 'GERAL', 'MODULOPRODUCAO': 'GERALPRODUCAO'}
+
+
+def endpoint_role(topology, ep):
+    """Role used to describe one endpoint, given the meter's whole topology."""
+    value = topology.get(ep)
+    main = MAIN_FOR_MODULE.get(value)
+    if main and main in topology.values():
+        return ROLE_BY_TOPOLOGY[main]
+    return ROLE_BY_TOPOLOGY.get(value, 'unknown')
+
 
 def meter_role(topology):
     """Classify configured points, never guess from IP or power sign."""
-    roles = {ROLE_BY_TOPOLOGY.get(value, 'unknown') for value in topology.values() if value != 'EMPTY'}
+    roles = {endpoint_role(topology, ep) for ep, value in topology.items() if value != 'EMPTY'}
     if not roles:
         return 'unknown'
     return next(iter(roles)) if len(roles) == 1 else 'mixed'

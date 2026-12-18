@@ -103,3 +103,19 @@ The 40-second "no recent measurements" check is separate and not affected by thi
 **Decision.** European Portuguese ships as both `pt.json` (Home Assistant's own code for it) and `pt-PT.json`. The two files are identical and must be kept in sync. Brazilian users (`pt-BR`) fall back to English.
 
 **Why.** `pt-PT.json` is kept deliberately, on the maintainer's decision.
+
+## Meter roles
+
+### 15. A grid total and its phases form the house meter
+
+**Decision.** When a meter has a main point (`GERALBI`, `GERAL` or `GERALPRODUCAO`, usually on endpoint 01), its module endpoints of the same kind are treated as that point's phases and get its role:
+
+| Main point | Phase modules | Role |
+|---|---|---|
+| `GERALBI` | `MODULOBI` | grid |
+| `GERAL` | `MODULOCONSUMO` | home |
+| `GERALPRODUCAO` | `MODULOPRODUCAO` | solar |
+
+A meter with `GERALBI` is described as the **house meter (grid)**: that is its suggested name and its type in the scan list. Its total and phase sensors are named as grid import and export, for example "Grid import power (total)" and "Grid export power (phase R)".
+
+**Why.** The reference house meter has `GERALBI` on endpoint 01 and `MODULOBI` on endpoints 02–04. Classifying each endpoint on its own labelled the meter "Mixed measuring points", and its phases "Positive/Negative active power", which hides that they measure the grid connection. A module of a different kind (for example a `MODULOPRODUCAO` circuit on a `GERAL` meter) keeps its own role, and the meter stays "Mixed".

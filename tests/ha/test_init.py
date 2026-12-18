@@ -8,12 +8,12 @@ from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.edp_solar_local.const import DOMAIN
-from .conftest import EVENTS, MAC
+from .conftest import EVENTS, HOUSE_MAC, MAC
 
 
-async def _setup(hass):
-    entry = MockConfigEntry(domain=DOMAIN, unique_id=MAC, title='EDP Solar',
-                            data={'host': '192.168.1.50', 'mac': MAC})
+async def _setup(hass, mac=MAC, title='EDP Solar'):
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=mac, title=title,
+                            data={'host': '192.168.1.50', 'mac': mac})
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
@@ -98,3 +98,17 @@ async def test_unexpected_error_marks_unavailable(hass, mock_meter):
         # The loop is still alive (waiting to retry), not dead.
         assert not entry.runtime_data.task.done()
         assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_house_meter(hass, house_meter):
+    """A GERALBI total with MODULOBI phases is the house meter: every point is named as grid."""
+    entry = await _setup(hass, HOUSE_MAC, 'House meter')
+    registry = er.async_get(hass)
+    entities = {e.unique_id: e for e in er.async_entries_for_config_entry(registry, entry.entry_id)}
+    # The configured total (01) is exposed with the three phases.
+    assert sum(uid.startswith(f'{HOUSE_MAC}_0') for uid in entities) == 28
+    total = hass.states.get(entities[f'{HOUSE_MAC}_01_power_aplus'].entity_id)
+    assert total.name == 'House meter Grid import power (total)'
+    phase_power = hass.states.get(entities[f'{HOUSE_MAC}_02_power_aminus'].entity_id)
+    assert phase_power.name == 'House meter Grid export power (phase R)'
+    assert await hass.config_entries.async_unload(entry.entry_id)

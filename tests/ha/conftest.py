@@ -31,9 +31,23 @@ EVENTS = [('info', INFO), ('aws_connection', CLOUD), ('wifi_connection', WIFI), 
           ('fw_update', FIRMWARE), ('metering', METERING)]
 
 
-def snapshot():
+HOUSE_MAC = '020000000002'
+HOUSE_EVENTS = [
+    ('info', {**INFO, 'macAddr': '02:00:00:00:00:02', 'devId': HOUSE_MAC, 'serialNumber': 'HOUSE'}),
+    ('device_config', {'ti': 60, 'newTi': 60, 'supportedTi': [60, 450], 'endpoints': [
+        {'endpoint': 4, 'topology': 'MODULOBI', 'polarityInverted': False, 'discovered': True},
+        {'endpoint': 3, 'topology': 'MODULOBI', 'polarityInverted': False, 'discovered': True},
+        {'endpoint': 2, 'topology': 'MODULOBI', 'polarityInverted': False, 'discovered': True},
+        {'endpoint': 1, 'topology': 'GERALBI', 'contractedPower': 6900, 'polarityInverted': False, 'discovered': True}]}),
+    ('wifi_connection', WIFI), ('aws_connection', CLOUD), ('fw_update', FIRMWARE),
+    ('metering', {'modules': [_module('02', 'R', 231, 0), _module('03', 'S', 239, 0),
+                              _module('04', 'T', 241, 0), _module('01', 'RST', 237, 0)]}),
+]
+
+
+def snapshot(events=EVENTS):
     s = Snapshot()
-    for kind, data in EVENTS:
+    for kind, data in events:
         s.update(kind, data)
     return s
 
@@ -43,16 +57,30 @@ def auto_enable_custom_integrations(enable_custom_integrations):
     yield
 
 
-@pytest.fixture
-def mock_meter():
-    """Patch the network: probe returns a snapshot, the stream replays EVENTS then idles."""
+def _patch_meter(sequence):
+    """Patch the network: probe returns a snapshot, the stream replays the events then idles."""
     async def events(session, host):
-        for item in EVENTS:
+        for item in sequence:
             yield item
         await asyncio.Event().wait()
 
-    with (patch('custom_components.edp_solar_local.probe', AsyncMock(return_value=snapshot())),
-          patch('custom_components.edp_solar_local.config_flow.probe', AsyncMock(return_value=snapshot())) as probe,
-          patch('custom_components.edp_solar_local.events', events),
-          patch('custom_components.edp_solar_local.keepalive', AsyncMock())):
+    return (patch('custom_components.edp_solar_local.probe', AsyncMock(return_value=snapshot(sequence))),
+            patch('custom_components.edp_solar_local.config_flow.probe', AsyncMock(return_value=snapshot(sequence))),
+            patch('custom_components.edp_solar_local.events', events),
+            patch('custom_components.edp_solar_local.keepalive', AsyncMock()))
+
+
+@pytest.fixture
+def mock_meter():
+    """The solar production meter: 3 production phases, endpoint 01 unconfigured."""
+    a, b, c, d = _patch_meter(EVENTS)
+    with a, b as probe, c, d:
+        yield probe
+
+
+@pytest.fixture
+def house_meter():
+    """The house (grid) meter: GERALBI total on 01 and MODULOBI phases on 02-04."""
+    a, b, c, d = _patch_meter(HOUSE_EVENTS)
+    with a, b as probe, c, d:
         yield probe

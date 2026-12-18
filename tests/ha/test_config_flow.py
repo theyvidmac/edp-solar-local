@@ -138,3 +138,12 @@ async def test_options_interval_range(hass, mock_meter):
     for bad in (0, 301):
         with pytest.raises(vol.Invalid):
             await hass.config_entries.options.async_configure(result['flow_id'], {'update_interval': bad})
+
+
+async def test_house_meter_default_name(hass, house_meter):
+    result = await _menu(hass, 'manual')
+    result = await hass.config_entries.flow.async_configure(result['flow_id'], {'host': '192.168.1.51'})
+    assert result['step_id'] == 'name'
+    assert result['description_placeholders']['role'] == 'House meter (grid)'
+    result = await hass.config_entries.flow.async_configure(result['flow_id'], {'name': '', 'property': ''})
+    assert result['title'] == 'EDP — House meter (grid)'

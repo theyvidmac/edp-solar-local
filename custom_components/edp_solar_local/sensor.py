@@ -9,7 +9,7 @@ from homeassistant.const import (
 from homeassistant.util import dt as dt_util
 
 from .entity import MeterEntity
-from .protocol import meter_role
+from .protocol import endpoint_role
 
 FIELDS = {
     'power_aplus': (SensorDeviceClass.POWER, UnitOfPower.WATT, SensorStateClass.MEASUREMENT),
@@ -71,7 +71,7 @@ class MeterSensor(MeterEntity, SensorEntity):
         super().__init__(meter)
         self.ep, self.topology, self.field = ep, topology, field
         self._attr_device_class, self._attr_native_unit_of_measurement, self._attr_state_class = FIELDS[field]
-        role = meter_role({ep: topology})
+        role = endpoint_role(meter.snapshot.topology, ep)
         if role not in ('solar', 'grid', 'home', 'load', 'bidirectional'):
             role = 'unknown'
         self._attr_translation_key = f'{role}_{field}'
