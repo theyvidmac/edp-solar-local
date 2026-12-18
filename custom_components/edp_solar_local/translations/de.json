@@ -59,632 +59,380 @@
       "solar_power_aplus": {
         "name": "Leistung in Gegenrichtung"
       },
-      "solar_power_aplus_ep01": {
+      "solar_power_aplus_total": {
         "name": "Leistung in Gegenrichtung (gesamt)"
       },
-      "solar_power_aplus_ep02": {
-        "name": "Leistung in Gegenrichtung (Phase R)"
-      },
-      "solar_power_aplus_ep03": {
-        "name": "Leistung in Gegenrichtung (Phase S)"
-      },
-      "solar_power_aplus_ep04": {
-        "name": "Leistung in Gegenrichtung (Phase T)"
+      "solar_power_aplus_phase": {
+        "name": "Leistung in Gegenrichtung (Phase {phase})"
       },
       "solar_power_aminus": {
         "name": "Solarproduktion"
       },
-      "solar_power_aminus_ep01": {
+      "solar_power_aminus_total": {
         "name": "Solarproduktion (gesamt)"
       },
-      "solar_power_aminus_ep02": {
-        "name": "Solarproduktion (Phase R)"
-      },
-      "solar_power_aminus_ep03": {
-        "name": "Solarproduktion (Phase S)"
-      },
-      "solar_power_aminus_ep04": {
-        "name": "Solarproduktion (Phase T)"
+      "solar_power_aminus_phase": {
+        "name": "Solarproduktion (Phase {phase})"
       },
       "solar_energy_aplus": {
         "name": "Energie in Gegenrichtung"
       },
-      "solar_energy_aplus_ep01": {
+      "solar_energy_aplus_total": {
         "name": "Energie in Gegenrichtung (gesamt)"
       },
-      "solar_energy_aplus_ep02": {
-        "name": "Energie in Gegenrichtung (Phase R)"
-      },
-      "solar_energy_aplus_ep03": {
-        "name": "Energie in Gegenrichtung (Phase S)"
-      },
-      "solar_energy_aplus_ep04": {
-        "name": "Energie in Gegenrichtung (Phase T)"
+      "solar_energy_aplus_phase": {
+        "name": "Energie in Gegenrichtung (Phase {phase})"
       },
       "solar_energy_aminus": {
         "name": "Kumulierte Solarenergie"
       },
-      "solar_energy_aminus_ep01": {
+      "solar_energy_aminus_total": {
         "name": "Kumulierte Solarenergie (gesamt)"
       },
-      "solar_energy_aminus_ep02": {
-        "name": "Kumulierte Solarenergie (Phase R)"
-      },
-      "solar_energy_aminus_ep03": {
-        "name": "Kumulierte Solarenergie (Phase S)"
-      },
-      "solar_energy_aminus_ep04": {
-        "name": "Kumulierte Solarenergie (Phase T)"
+      "solar_energy_aminus_phase": {
+        "name": "Kumulierte Solarenergie (Phase {phase})"
       },
       "solar_voltage": {
         "name": "Spannung"
       },
-      "solar_voltage_ep01": {
+      "solar_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "solar_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "solar_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "solar_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "solar_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "solar_current": {
         "name": "Stromstärke"
       },
-      "solar_current_ep01": {
+      "solar_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "solar_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "solar_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "solar_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "solar_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "solar_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "solar_power_factor_ep01": {
+      "solar_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "solar_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "solar_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "solar_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "solar_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       },
       "grid_power_aplus": {
         "name": "Netzbezugsleistung"
       },
-      "grid_power_aplus_ep01": {
+      "grid_power_aplus_total": {
         "name": "Netzbezugsleistung (gesamt)"
       },
-      "grid_power_aplus_ep02": {
-        "name": "Netzbezugsleistung (Phase R)"
-      },
-      "grid_power_aplus_ep03": {
-        "name": "Netzbezugsleistung (Phase S)"
-      },
-      "grid_power_aplus_ep04": {
-        "name": "Netzbezugsleistung (Phase T)"
+      "grid_power_aplus_phase": {
+        "name": "Netzbezugsleistung (Phase {phase})"
       },
       "grid_power_aminus": {
         "name": "Netzeinspeiseleistung"
       },
-      "grid_power_aminus_ep01": {
+      "grid_power_aminus_total": {
         "name": "Netzeinspeiseleistung (gesamt)"
       },
-      "grid_power_aminus_ep02": {
-        "name": "Netzeinspeiseleistung (Phase R)"
-      },
-      "grid_power_aminus_ep03": {
-        "name": "Netzeinspeiseleistung (Phase S)"
-      },
-      "grid_power_aminus_ep04": {
-        "name": "Netzeinspeiseleistung (Phase T)"
+      "grid_power_aminus_phase": {
+        "name": "Netzeinspeiseleistung (Phase {phase})"
       },
       "grid_energy_aplus": {
         "name": "Bezogene Netzenergie"
       },
-      "grid_energy_aplus_ep01": {
+      "grid_energy_aplus_total": {
         "name": "Bezogene Netzenergie (gesamt)"
       },
-      "grid_energy_aplus_ep02": {
-        "name": "Bezogene Netzenergie (Phase R)"
-      },
-      "grid_energy_aplus_ep03": {
-        "name": "Bezogene Netzenergie (Phase S)"
-      },
-      "grid_energy_aplus_ep04": {
-        "name": "Bezogene Netzenergie (Phase T)"
+      "grid_energy_aplus_phase": {
+        "name": "Bezogene Netzenergie (Phase {phase})"
       },
       "grid_energy_aminus": {
         "name": "Eingespeiste Netzenergie"
       },
-      "grid_energy_aminus_ep01": {
+      "grid_energy_aminus_total": {
         "name": "Eingespeiste Netzenergie (gesamt)"
       },
-      "grid_energy_aminus_ep02": {
-        "name": "Eingespeiste Netzenergie (Phase R)"
-      },
-      "grid_energy_aminus_ep03": {
-        "name": "Eingespeiste Netzenergie (Phase S)"
-      },
-      "grid_energy_aminus_ep04": {
-        "name": "Eingespeiste Netzenergie (Phase T)"
+      "grid_energy_aminus_phase": {
+        "name": "Eingespeiste Netzenergie (Phase {phase})"
       },
       "grid_voltage": {
         "name": "Spannung"
       },
-      "grid_voltage_ep01": {
+      "grid_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "grid_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "grid_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "grid_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "grid_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "grid_current": {
         "name": "Stromstärke"
       },
-      "grid_current_ep01": {
+      "grid_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "grid_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "grid_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "grid_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "grid_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "grid_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "grid_power_factor_ep01": {
+      "grid_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "grid_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "grid_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "grid_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "grid_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       },
       "home_power_aplus": {
         "name": "Positive Wirkleistung"
       },
-      "home_power_aplus_ep01": {
+      "home_power_aplus_total": {
         "name": "Positive Wirkleistung (gesamt)"
       },
-      "home_power_aplus_ep02": {
-        "name": "Positive Wirkleistung (Phase R)"
-      },
-      "home_power_aplus_ep03": {
-        "name": "Positive Wirkleistung (Phase S)"
-      },
-      "home_power_aplus_ep04": {
-        "name": "Positive Wirkleistung (Phase T)"
+      "home_power_aplus_phase": {
+        "name": "Positive Wirkleistung (Phase {phase})"
       },
       "home_power_aminus": {
         "name": "Negative Wirkleistung"
       },
-      "home_power_aminus_ep01": {
+      "home_power_aminus_total": {
         "name": "Negative Wirkleistung (gesamt)"
       },
-      "home_power_aminus_ep02": {
-        "name": "Negative Wirkleistung (Phase R)"
-      },
-      "home_power_aminus_ep03": {
-        "name": "Negative Wirkleistung (Phase S)"
-      },
-      "home_power_aminus_ep04": {
-        "name": "Negative Wirkleistung (Phase T)"
+      "home_power_aminus_phase": {
+        "name": "Negative Wirkleistung (Phase {phase})"
       },
       "home_energy_aplus": {
         "name": "Positive Wirkenergie"
       },
-      "home_energy_aplus_ep01": {
+      "home_energy_aplus_total": {
         "name": "Positive Wirkenergie (gesamt)"
       },
-      "home_energy_aplus_ep02": {
-        "name": "Positive Wirkenergie (Phase R)"
-      },
-      "home_energy_aplus_ep03": {
-        "name": "Positive Wirkenergie (Phase S)"
-      },
-      "home_energy_aplus_ep04": {
-        "name": "Positive Wirkenergie (Phase T)"
+      "home_energy_aplus_phase": {
+        "name": "Positive Wirkenergie (Phase {phase})"
       },
       "home_energy_aminus": {
         "name": "Negative Wirkenergie"
       },
-      "home_energy_aminus_ep01": {
+      "home_energy_aminus_total": {
         "name": "Negative Wirkenergie (gesamt)"
       },
-      "home_energy_aminus_ep02": {
-        "name": "Negative Wirkenergie (Phase R)"
-      },
-      "home_energy_aminus_ep03": {
-        "name": "Negative Wirkenergie (Phase S)"
-      },
-      "home_energy_aminus_ep04": {
-        "name": "Negative Wirkenergie (Phase T)"
+      "home_energy_aminus_phase": {
+        "name": "Negative Wirkenergie (Phase {phase})"
       },
       "home_voltage": {
         "name": "Spannung"
       },
-      "home_voltage_ep01": {
+      "home_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "home_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "home_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "home_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "home_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "home_current": {
         "name": "Stromstärke"
       },
-      "home_current_ep01": {
+      "home_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "home_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "home_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "home_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "home_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "home_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "home_power_factor_ep01": {
+      "home_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "home_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "home_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "home_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "home_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       },
       "load_power_aplus": {
         "name": "Positive Wirkleistung"
       },
-      "load_power_aplus_ep01": {
+      "load_power_aplus_total": {
         "name": "Positive Wirkleistung (gesamt)"
       },
-      "load_power_aplus_ep02": {
-        "name": "Positive Wirkleistung (Phase R)"
-      },
-      "load_power_aplus_ep03": {
-        "name": "Positive Wirkleistung (Phase S)"
-      },
-      "load_power_aplus_ep04": {
-        "name": "Positive Wirkleistung (Phase T)"
+      "load_power_aplus_phase": {
+        "name": "Positive Wirkleistung (Phase {phase})"
       },
       "load_power_aminus": {
         "name": "Negative Wirkleistung"
       },
-      "load_power_aminus_ep01": {
+      "load_power_aminus_total": {
         "name": "Negative Wirkleistung (gesamt)"
       },
-      "load_power_aminus_ep02": {
-        "name": "Negative Wirkleistung (Phase R)"
-      },
-      "load_power_aminus_ep03": {
-        "name": "Negative Wirkleistung (Phase S)"
-      },
-      "load_power_aminus_ep04": {
-        "name": "Negative Wirkleistung (Phase T)"
+      "load_power_aminus_phase": {
+        "name": "Negative Wirkleistung (Phase {phase})"
       },
       "load_energy_aplus": {
         "name": "Positive Wirkenergie"
       },
-      "load_energy_aplus_ep01": {
+      "load_energy_aplus_total": {
         "name": "Positive Wirkenergie (gesamt)"
       },
-      "load_energy_aplus_ep02": {
-        "name": "Positive Wirkenergie (Phase R)"
-      },
-      "load_energy_aplus_ep03": {
-        "name": "Positive Wirkenergie (Phase S)"
-      },
-      "load_energy_aplus_ep04": {
-        "name": "Positive Wirkenergie (Phase T)"
+      "load_energy_aplus_phase": {
+        "name": "Positive Wirkenergie (Phase {phase})"
       },
       "load_energy_aminus": {
         "name": "Negative Wirkenergie"
       },
-      "load_energy_aminus_ep01": {
+      "load_energy_aminus_total": {
         "name": "Negative Wirkenergie (gesamt)"
       },
-      "load_energy_aminus_ep02": {
-        "name": "Negative Wirkenergie (Phase R)"
-      },
-      "load_energy_aminus_ep03": {
-        "name": "Negative Wirkenergie (Phase S)"
-      },
-      "load_energy_aminus_ep04": {
-        "name": "Negative Wirkenergie (Phase T)"
+      "load_energy_aminus_phase": {
+        "name": "Negative Wirkenergie (Phase {phase})"
       },
       "load_voltage": {
         "name": "Spannung"
       },
-      "load_voltage_ep01": {
+      "load_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "load_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "load_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "load_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "load_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "load_current": {
         "name": "Stromstärke"
       },
-      "load_current_ep01": {
+      "load_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "load_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "load_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "load_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "load_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "load_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "load_power_factor_ep01": {
+      "load_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "load_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "load_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "load_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "load_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       },
       "bidirectional_power_aplus": {
         "name": "Positive Wirkleistung"
       },
-      "bidirectional_power_aplus_ep01": {
+      "bidirectional_power_aplus_total": {
         "name": "Positive Wirkleistung (gesamt)"
       },
-      "bidirectional_power_aplus_ep02": {
-        "name": "Positive Wirkleistung (Phase R)"
-      },
-      "bidirectional_power_aplus_ep03": {
-        "name": "Positive Wirkleistung (Phase S)"
-      },
-      "bidirectional_power_aplus_ep04": {
-        "name": "Positive Wirkleistung (Phase T)"
+      "bidirectional_power_aplus_phase": {
+        "name": "Positive Wirkleistung (Phase {phase})"
       },
       "bidirectional_power_aminus": {
         "name": "Negative Wirkleistung"
       },
-      "bidirectional_power_aminus_ep01": {
+      "bidirectional_power_aminus_total": {
         "name": "Negative Wirkleistung (gesamt)"
       },
-      "bidirectional_power_aminus_ep02": {
-        "name": "Negative Wirkleistung (Phase R)"
-      },
-      "bidirectional_power_aminus_ep03": {
-        "name": "Negative Wirkleistung (Phase S)"
-      },
-      "bidirectional_power_aminus_ep04": {
-        "name": "Negative Wirkleistung (Phase T)"
+      "bidirectional_power_aminus_phase": {
+        "name": "Negative Wirkleistung (Phase {phase})"
       },
       "bidirectional_energy_aplus": {
         "name": "Positive Wirkenergie"
       },
-      "bidirectional_energy_aplus_ep01": {
+      "bidirectional_energy_aplus_total": {
         "name": "Positive Wirkenergie (gesamt)"
       },
-      "bidirectional_energy_aplus_ep02": {
-        "name": "Positive Wirkenergie (Phase R)"
-      },
-      "bidirectional_energy_aplus_ep03": {
-        "name": "Positive Wirkenergie (Phase S)"
-      },
-      "bidirectional_energy_aplus_ep04": {
-        "name": "Positive Wirkenergie (Phase T)"
+      "bidirectional_energy_aplus_phase": {
+        "name": "Positive Wirkenergie (Phase {phase})"
       },
       "bidirectional_energy_aminus": {
         "name": "Negative Wirkenergie"
       },
-      "bidirectional_energy_aminus_ep01": {
+      "bidirectional_energy_aminus_total": {
         "name": "Negative Wirkenergie (gesamt)"
       },
-      "bidirectional_energy_aminus_ep02": {
-        "name": "Negative Wirkenergie (Phase R)"
-      },
-      "bidirectional_energy_aminus_ep03": {
-        "name": "Negative Wirkenergie (Phase S)"
-      },
-      "bidirectional_energy_aminus_ep04": {
-        "name": "Negative Wirkenergie (Phase T)"
+      "bidirectional_energy_aminus_phase": {
+        "name": "Negative Wirkenergie (Phase {phase})"
       },
       "bidirectional_voltage": {
         "name": "Spannung"
       },
-      "bidirectional_voltage_ep01": {
+      "bidirectional_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "bidirectional_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "bidirectional_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "bidirectional_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "bidirectional_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "bidirectional_current": {
         "name": "Stromstärke"
       },
-      "bidirectional_current_ep01": {
+      "bidirectional_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "bidirectional_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "bidirectional_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "bidirectional_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "bidirectional_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "bidirectional_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "bidirectional_power_factor_ep01": {
+      "bidirectional_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "bidirectional_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "bidirectional_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "bidirectional_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "bidirectional_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       },
       "unknown_power_aplus": {
         "name": "Positive Wirkleistung"
       },
-      "unknown_power_aplus_ep01": {
+      "unknown_power_aplus_total": {
         "name": "Positive Wirkleistung (gesamt)"
       },
-      "unknown_power_aplus_ep02": {
-        "name": "Positive Wirkleistung (Phase R)"
-      },
-      "unknown_power_aplus_ep03": {
-        "name": "Positive Wirkleistung (Phase S)"
-      },
-      "unknown_power_aplus_ep04": {
-        "name": "Positive Wirkleistung (Phase T)"
+      "unknown_power_aplus_phase": {
+        "name": "Positive Wirkleistung (Phase {phase})"
       },
       "unknown_power_aminus": {
         "name": "Negative Wirkleistung"
       },
-      "unknown_power_aminus_ep01": {
+      "unknown_power_aminus_total": {
         "name": "Negative Wirkleistung (gesamt)"
       },
-      "unknown_power_aminus_ep02": {
-        "name": "Negative Wirkleistung (Phase R)"
-      },
-      "unknown_power_aminus_ep03": {
-        "name": "Negative Wirkleistung (Phase S)"
-      },
-      "unknown_power_aminus_ep04": {
-        "name": "Negative Wirkleistung (Phase T)"
+      "unknown_power_aminus_phase": {
+        "name": "Negative Wirkleistung (Phase {phase})"
       },
       "unknown_energy_aplus": {
         "name": "Positive Wirkenergie"
       },
-      "unknown_energy_aplus_ep01": {
+      "unknown_energy_aplus_total": {
         "name": "Positive Wirkenergie (gesamt)"
       },
-      "unknown_energy_aplus_ep02": {
-        "name": "Positive Wirkenergie (Phase R)"
-      },
-      "unknown_energy_aplus_ep03": {
-        "name": "Positive Wirkenergie (Phase S)"
-      },
-      "unknown_energy_aplus_ep04": {
-        "name": "Positive Wirkenergie (Phase T)"
+      "unknown_energy_aplus_phase": {
+        "name": "Positive Wirkenergie (Phase {phase})"
       },
       "unknown_energy_aminus": {
         "name": "Negative Wirkenergie"
       },
-      "unknown_energy_aminus_ep01": {
+      "unknown_energy_aminus_total": {
         "name": "Negative Wirkenergie (gesamt)"
       },
-      "unknown_energy_aminus_ep02": {
-        "name": "Negative Wirkenergie (Phase R)"
-      },
-      "unknown_energy_aminus_ep03": {
-        "name": "Negative Wirkenergie (Phase S)"
-      },
-      "unknown_energy_aminus_ep04": {
-        "name": "Negative Wirkenergie (Phase T)"
+      "unknown_energy_aminus_phase": {
+        "name": "Negative Wirkenergie (Phase {phase})"
       },
       "unknown_voltage": {
         "name": "Spannung"
       },
-      "unknown_voltage_ep01": {
+      "unknown_voltage_total": {
         "name": "Spannung (gesamt)"
       },
-      "unknown_voltage_ep02": {
-        "name": "Spannung (Phase R)"
-      },
-      "unknown_voltage_ep03": {
-        "name": "Spannung (Phase S)"
-      },
-      "unknown_voltage_ep04": {
-        "name": "Spannung (Phase T)"
+      "unknown_voltage_phase": {
+        "name": "Spannung (Phase {phase})"
       },
       "unknown_current": {
         "name": "Stromstärke"
       },
-      "unknown_current_ep01": {
+      "unknown_current_total": {
         "name": "Stromstärke (gesamt)"
       },
-      "unknown_current_ep02": {
-        "name": "Stromstärke (Phase R)"
-      },
-      "unknown_current_ep03": {
-        "name": "Stromstärke (Phase S)"
-      },
-      "unknown_current_ep04": {
-        "name": "Stromstärke (Phase T)"
+      "unknown_current_phase": {
+        "name": "Stromstärke (Phase {phase})"
       },
       "unknown_power_factor": {
         "name": "Leistungsfaktor mit Vorzeichen"
       },
-      "unknown_power_factor_ep01": {
+      "unknown_power_factor_total": {
         "name": "Leistungsfaktor mit Vorzeichen (gesamt)"
       },
-      "unknown_power_factor_ep02": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase R)"
-      },
-      "unknown_power_factor_ep03": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase S)"
-      },
-      "unknown_power_factor_ep04": {
-        "name": "Leistungsfaktor mit Vorzeichen (Phase T)"
+      "unknown_power_factor_phase": {
+        "name": "Leistungsfaktor mit Vorzeichen (Phase {phase})"
       }
     }
   }

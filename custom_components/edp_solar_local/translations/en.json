@@ -59,632 +59,380 @@
       "solar_power_aplus": {
         "name": "Reverse direction power"
       },
-      "solar_power_aplus_ep01": {
+      "solar_power_aplus_total": {
         "name": "Reverse direction power (total)"
       },
-      "solar_power_aplus_ep02": {
-        "name": "Reverse direction power (phase R)"
-      },
-      "solar_power_aplus_ep03": {
-        "name": "Reverse direction power (phase S)"
-      },
-      "solar_power_aplus_ep04": {
-        "name": "Reverse direction power (phase T)"
+      "solar_power_aplus_phase": {
+        "name": "Reverse direction power (phase {phase})"
       },
       "solar_power_aminus": {
         "name": "Solar production"
       },
-      "solar_power_aminus_ep01": {
+      "solar_power_aminus_total": {
         "name": "Solar production (total)"
       },
-      "solar_power_aminus_ep02": {
-        "name": "Solar production (phase R)"
-      },
-      "solar_power_aminus_ep03": {
-        "name": "Solar production (phase S)"
-      },
-      "solar_power_aminus_ep04": {
-        "name": "Solar production (phase T)"
+      "solar_power_aminus_phase": {
+        "name": "Solar production (phase {phase})"
       },
       "solar_energy_aplus": {
         "name": "Reverse direction energy"
       },
-      "solar_energy_aplus_ep01": {
+      "solar_energy_aplus_total": {
         "name": "Reverse direction energy (total)"
       },
-      "solar_energy_aplus_ep02": {
-        "name": "Reverse direction energy (phase R)"
-      },
-      "solar_energy_aplus_ep03": {
-        "name": "Reverse direction energy (phase S)"
-      },
-      "solar_energy_aplus_ep04": {
-        "name": "Reverse direction energy (phase T)"
+      "solar_energy_aplus_phase": {
+        "name": "Reverse direction energy (phase {phase})"
       },
       "solar_energy_aminus": {
         "name": "Accumulated solar energy"
       },
-      "solar_energy_aminus_ep01": {
+      "solar_energy_aminus_total": {
         "name": "Accumulated solar energy (total)"
       },
-      "solar_energy_aminus_ep02": {
-        "name": "Accumulated solar energy (phase R)"
-      },
-      "solar_energy_aminus_ep03": {
-        "name": "Accumulated solar energy (phase S)"
-      },
-      "solar_energy_aminus_ep04": {
-        "name": "Accumulated solar energy (phase T)"
+      "solar_energy_aminus_phase": {
+        "name": "Accumulated solar energy (phase {phase})"
       },
       "solar_voltage": {
         "name": "Voltage"
       },
-      "solar_voltage_ep01": {
+      "solar_voltage_total": {
         "name": "Voltage (total)"
       },
-      "solar_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "solar_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "solar_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "solar_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "solar_current": {
         "name": "Current"
       },
-      "solar_current_ep01": {
+      "solar_current_total": {
         "name": "Current (total)"
       },
-      "solar_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "solar_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "solar_current_ep04": {
-        "name": "Current (phase T)"
+      "solar_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "solar_power_factor": {
         "name": "Signed power factor"
       },
-      "solar_power_factor_ep01": {
+      "solar_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "solar_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "solar_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "solar_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "solar_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       },
       "grid_power_aplus": {
         "name": "Grid import power"
       },
-      "grid_power_aplus_ep01": {
+      "grid_power_aplus_total": {
         "name": "Grid import power (total)"
       },
-      "grid_power_aplus_ep02": {
-        "name": "Grid import power (phase R)"
-      },
-      "grid_power_aplus_ep03": {
-        "name": "Grid import power (phase S)"
-      },
-      "grid_power_aplus_ep04": {
-        "name": "Grid import power (phase T)"
+      "grid_power_aplus_phase": {
+        "name": "Grid import power (phase {phase})"
       },
       "grid_power_aminus": {
         "name": "Grid export power"
       },
-      "grid_power_aminus_ep01": {
+      "grid_power_aminus_total": {
         "name": "Grid export power (total)"
       },
-      "grid_power_aminus_ep02": {
-        "name": "Grid export power (phase R)"
-      },
-      "grid_power_aminus_ep03": {
-        "name": "Grid export power (phase S)"
-      },
-      "grid_power_aminus_ep04": {
-        "name": "Grid export power (phase T)"
+      "grid_power_aminus_phase": {
+        "name": "Grid export power (phase {phase})"
       },
       "grid_energy_aplus": {
         "name": "Imported energy"
       },
-      "grid_energy_aplus_ep01": {
+      "grid_energy_aplus_total": {
         "name": "Imported energy (total)"
       },
-      "grid_energy_aplus_ep02": {
-        "name": "Imported energy (phase R)"
-      },
-      "grid_energy_aplus_ep03": {
-        "name": "Imported energy (phase S)"
-      },
-      "grid_energy_aplus_ep04": {
-        "name": "Imported energy (phase T)"
+      "grid_energy_aplus_phase": {
+        "name": "Imported energy (phase {phase})"
       },
       "grid_energy_aminus": {
         "name": "Exported energy"
       },
-      "grid_energy_aminus_ep01": {
+      "grid_energy_aminus_total": {
         "name": "Exported energy (total)"
       },
-      "grid_energy_aminus_ep02": {
-        "name": "Exported energy (phase R)"
-      },
-      "grid_energy_aminus_ep03": {
-        "name": "Exported energy (phase S)"
-      },
-      "grid_energy_aminus_ep04": {
-        "name": "Exported energy (phase T)"
+      "grid_energy_aminus_phase": {
+        "name": "Exported energy (phase {phase})"
       },
       "grid_voltage": {
         "name": "Voltage"
       },
-      "grid_voltage_ep01": {
+      "grid_voltage_total": {
         "name": "Voltage (total)"
       },
-      "grid_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "grid_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "grid_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "grid_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "grid_current": {
         "name": "Current"
       },
-      "grid_current_ep01": {
+      "grid_current_total": {
         "name": "Current (total)"
       },
-      "grid_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "grid_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "grid_current_ep04": {
-        "name": "Current (phase T)"
+      "grid_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "grid_power_factor": {
         "name": "Signed power factor"
       },
-      "grid_power_factor_ep01": {
+      "grid_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "grid_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "grid_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "grid_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "grid_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       },
       "home_power_aplus": {
         "name": "Positive active power"
       },
-      "home_power_aplus_ep01": {
+      "home_power_aplus_total": {
         "name": "Positive active power (total)"
       },
-      "home_power_aplus_ep02": {
-        "name": "Positive active power (phase R)"
-      },
-      "home_power_aplus_ep03": {
-        "name": "Positive active power (phase S)"
-      },
-      "home_power_aplus_ep04": {
-        "name": "Positive active power (phase T)"
+      "home_power_aplus_phase": {
+        "name": "Positive active power (phase {phase})"
       },
       "home_power_aminus": {
         "name": "Negative active power"
       },
-      "home_power_aminus_ep01": {
+      "home_power_aminus_total": {
         "name": "Negative active power (total)"
       },
-      "home_power_aminus_ep02": {
-        "name": "Negative active power (phase R)"
-      },
-      "home_power_aminus_ep03": {
-        "name": "Negative active power (phase S)"
-      },
-      "home_power_aminus_ep04": {
-        "name": "Negative active power (phase T)"
+      "home_power_aminus_phase": {
+        "name": "Negative active power (phase {phase})"
       },
       "home_energy_aplus": {
         "name": "Positive active energy"
       },
-      "home_energy_aplus_ep01": {
+      "home_energy_aplus_total": {
         "name": "Positive active energy (total)"
       },
-      "home_energy_aplus_ep02": {
-        "name": "Positive active energy (phase R)"
-      },
-      "home_energy_aplus_ep03": {
-        "name": "Positive active energy (phase S)"
-      },
-      "home_energy_aplus_ep04": {
-        "name": "Positive active energy (phase T)"
+      "home_energy_aplus_phase": {
+        "name": "Positive active energy (phase {phase})"
       },
       "home_energy_aminus": {
         "name": "Negative active energy"
       },
-      "home_energy_aminus_ep01": {
+      "home_energy_aminus_total": {
         "name": "Negative active energy (total)"
       },
-      "home_energy_aminus_ep02": {
-        "name": "Negative active energy (phase R)"
-      },
-      "home_energy_aminus_ep03": {
-        "name": "Negative active energy (phase S)"
-      },
-      "home_energy_aminus_ep04": {
-        "name": "Negative active energy (phase T)"
+      "home_energy_aminus_phase": {
+        "name": "Negative active energy (phase {phase})"
       },
       "home_voltage": {
         "name": "Voltage"
       },
-      "home_voltage_ep01": {
+      "home_voltage_total": {
         "name": "Voltage (total)"
       },
-      "home_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "home_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "home_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "home_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "home_current": {
         "name": "Current"
       },
-      "home_current_ep01": {
+      "home_current_total": {
         "name": "Current (total)"
       },
-      "home_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "home_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "home_current_ep04": {
-        "name": "Current (phase T)"
+      "home_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "home_power_factor": {
         "name": "Signed power factor"
       },
-      "home_power_factor_ep01": {
+      "home_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "home_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "home_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "home_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "home_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       },
       "load_power_aplus": {
         "name": "Positive active power"
       },
-      "load_power_aplus_ep01": {
+      "load_power_aplus_total": {
         "name": "Positive active power (total)"
       },
-      "load_power_aplus_ep02": {
-        "name": "Positive active power (phase R)"
-      },
-      "load_power_aplus_ep03": {
-        "name": "Positive active power (phase S)"
-      },
-      "load_power_aplus_ep04": {
-        "name": "Positive active power (phase T)"
+      "load_power_aplus_phase": {
+        "name": "Positive active power (phase {phase})"
       },
       "load_power_aminus": {
         "name": "Negative active power"
       },
-      "load_power_aminus_ep01": {
+      "load_power_aminus_total": {
         "name": "Negative active power (total)"
       },
-      "load_power_aminus_ep02": {
-        "name": "Negative active power (phase R)"
-      },
-      "load_power_aminus_ep03": {
-        "name": "Negative active power (phase S)"
-      },
-      "load_power_aminus_ep04": {
-        "name": "Negative active power (phase T)"
+      "load_power_aminus_phase": {
+        "name": "Negative active power (phase {phase})"
       },
       "load_energy_aplus": {
         "name": "Positive active energy"
       },
-      "load_energy_aplus_ep01": {
+      "load_energy_aplus_total": {
         "name": "Positive active energy (total)"
       },
-      "load_energy_aplus_ep02": {
-        "name": "Positive active energy (phase R)"
-      },
-      "load_energy_aplus_ep03": {
-        "name": "Positive active energy (phase S)"
-      },
-      "load_energy_aplus_ep04": {
-        "name": "Positive active energy (phase T)"
+      "load_energy_aplus_phase": {
+        "name": "Positive active energy (phase {phase})"
       },
       "load_energy_aminus": {
         "name": "Negative active energy"
       },
-      "load_energy_aminus_ep01": {
+      "load_energy_aminus_total": {
         "name": "Negative active energy (total)"
       },
-      "load_energy_aminus_ep02": {
-        "name": "Negative active energy (phase R)"
-      },
-      "load_energy_aminus_ep03": {
-        "name": "Negative active energy (phase S)"
-      },
-      "load_energy_aminus_ep04": {
-        "name": "Negative active energy (phase T)"
+      "load_energy_aminus_phase": {
+        "name": "Negative active energy (phase {phase})"
       },
       "load_voltage": {
         "name": "Voltage"
       },
-      "load_voltage_ep01": {
+      "load_voltage_total": {
         "name": "Voltage (total)"
       },
-      "load_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "load_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "load_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "load_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "load_current": {
         "name": "Current"
       },
-      "load_current_ep01": {
+      "load_current_total": {
         "name": "Current (total)"
       },
-      "load_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "load_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "load_current_ep04": {
-        "name": "Current (phase T)"
+      "load_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "load_power_factor": {
         "name": "Signed power factor"
       },
-      "load_power_factor_ep01": {
+      "load_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "load_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "load_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "load_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "load_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       },
       "bidirectional_power_aplus": {
         "name": "Positive active power"
       },
-      "bidirectional_power_aplus_ep01": {
+      "bidirectional_power_aplus_total": {
         "name": "Positive active power (total)"
       },
-      "bidirectional_power_aplus_ep02": {
-        "name": "Positive active power (phase R)"
-      },
-      "bidirectional_power_aplus_ep03": {
-        "name": "Positive active power (phase S)"
-      },
-      "bidirectional_power_aplus_ep04": {
-        "name": "Positive active power (phase T)"
+      "bidirectional_power_aplus_phase": {
+        "name": "Positive active power (phase {phase})"
       },
       "bidirectional_power_aminus": {
         "name": "Negative active power"
       },
-      "bidirectional_power_aminus_ep01": {
+      "bidirectional_power_aminus_total": {
         "name": "Negative active power (total)"
       },
-      "bidirectional_power_aminus_ep02": {
-        "name": "Negative active power (phase R)"
-      },
-      "bidirectional_power_aminus_ep03": {
-        "name": "Negative active power (phase S)"
-      },
-      "bidirectional_power_aminus_ep04": {
-        "name": "Negative active power (phase T)"
+      "bidirectional_power_aminus_phase": {
+        "name": "Negative active power (phase {phase})"
       },
       "bidirectional_energy_aplus": {
         "name": "Positive active energy"
       },
-      "bidirectional_energy_aplus_ep01": {
+      "bidirectional_energy_aplus_total": {
         "name": "Positive active energy (total)"
       },
-      "bidirectional_energy_aplus_ep02": {
-        "name": "Positive active energy (phase R)"
-      },
-      "bidirectional_energy_aplus_ep03": {
-        "name": "Positive active energy (phase S)"
-      },
-      "bidirectional_energy_aplus_ep04": {
-        "name": "Positive active energy (phase T)"
+      "bidirectional_energy_aplus_phase": {
+        "name": "Positive active energy (phase {phase})"
       },
       "bidirectional_energy_aminus": {
         "name": "Negative active energy"
       },
-      "bidirectional_energy_aminus_ep01": {
+      "bidirectional_energy_aminus_total": {
         "name": "Negative active energy (total)"
       },
-      "bidirectional_energy_aminus_ep02": {
-        "name": "Negative active energy (phase R)"
-      },
-      "bidirectional_energy_aminus_ep03": {
-        "name": "Negative active energy (phase S)"
-      },
-      "bidirectional_energy_aminus_ep04": {
-        "name": "Negative active energy (phase T)"
+      "bidirectional_energy_aminus_phase": {
+        "name": "Negative active energy (phase {phase})"
       },
       "bidirectional_voltage": {
         "name": "Voltage"
       },
-      "bidirectional_voltage_ep01": {
+      "bidirectional_voltage_total": {
         "name": "Voltage (total)"
       },
-      "bidirectional_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "bidirectional_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "bidirectional_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "bidirectional_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "bidirectional_current": {
         "name": "Current"
       },
-      "bidirectional_current_ep01": {
+      "bidirectional_current_total": {
         "name": "Current (total)"
       },
-      "bidirectional_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "bidirectional_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "bidirectional_current_ep04": {
-        "name": "Current (phase T)"
+      "bidirectional_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "bidirectional_power_factor": {
         "name": "Signed power factor"
       },
-      "bidirectional_power_factor_ep01": {
+      "bidirectional_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "bidirectional_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "bidirectional_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "bidirectional_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "bidirectional_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       },
       "unknown_power_aplus": {
         "name": "Positive active power"
       },
-      "unknown_power_aplus_ep01": {
+      "unknown_power_aplus_total": {
         "name": "Positive active power (total)"
       },
-      "unknown_power_aplus_ep02": {
-        "name": "Positive active power (phase R)"
-      },
-      "unknown_power_aplus_ep03": {
-        "name": "Positive active power (phase S)"
-      },
-      "unknown_power_aplus_ep04": {
-        "name": "Positive active power (phase T)"
+      "unknown_power_aplus_phase": {
+        "name": "Positive active power (phase {phase})"
       },
       "unknown_power_aminus": {
         "name": "Negative active power"
       },
-      "unknown_power_aminus_ep01": {
+      "unknown_power_aminus_total": {
         "name": "Negative active power (total)"
       },
-      "unknown_power_aminus_ep02": {
-        "name": "Negative active power (phase R)"
-      },
-      "unknown_power_aminus_ep03": {
-        "name": "Negative active power (phase S)"
-      },
-      "unknown_power_aminus_ep04": {
-        "name": "Negative active power (phase T)"
+      "unknown_power_aminus_phase": {
+        "name": "Negative active power (phase {phase})"
       },
       "unknown_energy_aplus": {
         "name": "Positive active energy"
       },
-      "unknown_energy_aplus_ep01": {
+      "unknown_energy_aplus_total": {
         "name": "Positive active energy (total)"
       },
-      "unknown_energy_aplus_ep02": {
-        "name": "Positive active energy (phase R)"
-      },
-      "unknown_energy_aplus_ep03": {
-        "name": "Positive active energy (phase S)"
-      },
-      "unknown_energy_aplus_ep04": {
-        "name": "Positive active energy (phase T)"
+      "unknown_energy_aplus_phase": {
+        "name": "Positive active energy (phase {phase})"
       },
       "unknown_energy_aminus": {
         "name": "Negative active energy"
       },
-      "unknown_energy_aminus_ep01": {
+      "unknown_energy_aminus_total": {
         "name": "Negative active energy (total)"
       },
-      "unknown_energy_aminus_ep02": {
-        "name": "Negative active energy (phase R)"
-      },
-      "unknown_energy_aminus_ep03": {
-        "name": "Negative active energy (phase S)"
-      },
-      "unknown_energy_aminus_ep04": {
-        "name": "Negative active energy (phase T)"
+      "unknown_energy_aminus_phase": {
+        "name": "Negative active energy (phase {phase})"
       },
       "unknown_voltage": {
         "name": "Voltage"
       },
-      "unknown_voltage_ep01": {
+      "unknown_voltage_total": {
         "name": "Voltage (total)"
       },
-      "unknown_voltage_ep02": {
-        "name": "Voltage (phase R)"
-      },
-      "unknown_voltage_ep03": {
-        "name": "Voltage (phase S)"
-      },
-      "unknown_voltage_ep04": {
-        "name": "Voltage (phase T)"
+      "unknown_voltage_phase": {
+        "name": "Voltage (phase {phase})"
       },
       "unknown_current": {
         "name": "Current"
       },
-      "unknown_current_ep01": {
+      "unknown_current_total": {
         "name": "Current (total)"
       },
-      "unknown_current_ep02": {
-        "name": "Current (phase R)"
-      },
-      "unknown_current_ep03": {
-        "name": "Current (phase S)"
-      },
-      "unknown_current_ep04": {
-        "name": "Current (phase T)"
+      "unknown_current_phase": {
+        "name": "Current (phase {phase})"
       },
       "unknown_power_factor": {
         "name": "Signed power factor"
       },
-      "unknown_power_factor_ep01": {
+      "unknown_power_factor_total": {
         "name": "Signed power factor (total)"
       },
-      "unknown_power_factor_ep02": {
-        "name": "Signed power factor (phase R)"
-      },
-      "unknown_power_factor_ep03": {
-        "name": "Signed power factor (phase S)"
-      },
-      "unknown_power_factor_ep04": {
-        "name": "Signed power factor (phase T)"
+      "unknown_power_factor_phase": {
+        "name": "Signed power factor (phase {phase})"
       }
     }
   }

@@ -4,631 +4,379 @@
       "solar_power_aplus": {
         "default": "mdi:flash"
       },
-      "solar_power_aplus_ep01": {
+      "solar_power_aplus_total": {
         "default": "mdi:flash"
       },
-      "solar_power_aplus_ep02": {
-        "default": "mdi:flash"
-      },
-      "solar_power_aplus_ep03": {
-        "default": "mdi:flash"
-      },
-      "solar_power_aplus_ep04": {
+      "solar_power_aplus_phase": {
         "default": "mdi:flash"
       },
       "solar_power_aminus": {
         "default": "mdi:solar-power"
       },
-      "solar_power_aminus_ep01": {
+      "solar_power_aminus_total": {
         "default": "mdi:solar-power"
       },
-      "solar_power_aminus_ep02": {
-        "default": "mdi:solar-power"
-      },
-      "solar_power_aminus_ep03": {
-        "default": "mdi:solar-power"
-      },
-      "solar_power_aminus_ep04": {
+      "solar_power_aminus_phase": {
         "default": "mdi:solar-power"
       },
       "solar_energy_aplus": {
         "default": "mdi:counter"
       },
-      "solar_energy_aplus_ep01": {
+      "solar_energy_aplus_total": {
         "default": "mdi:counter"
       },
-      "solar_energy_aplus_ep02": {
-        "default": "mdi:counter"
-      },
-      "solar_energy_aplus_ep03": {
-        "default": "mdi:counter"
-      },
-      "solar_energy_aplus_ep04": {
+      "solar_energy_aplus_phase": {
         "default": "mdi:counter"
       },
       "solar_energy_aminus": {
         "default": "mdi:solar-panel"
       },
-      "solar_energy_aminus_ep01": {
+      "solar_energy_aminus_total": {
         "default": "mdi:solar-panel"
       },
-      "solar_energy_aminus_ep02": {
-        "default": "mdi:solar-panel"
-      },
-      "solar_energy_aminus_ep03": {
-        "default": "mdi:solar-panel"
-      },
-      "solar_energy_aminus_ep04": {
+      "solar_energy_aminus_phase": {
         "default": "mdi:solar-panel"
       },
       "solar_voltage": {
         "default": "mdi:sine-wave"
       },
-      "solar_voltage_ep01": {
+      "solar_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "solar_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "solar_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "solar_voltage_ep04": {
+      "solar_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "solar_current": {
         "default": "mdi:current-ac"
       },
-      "solar_current_ep01": {
+      "solar_current_total": {
         "default": "mdi:current-ac"
       },
-      "solar_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "solar_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "solar_current_ep04": {
+      "solar_current_phase": {
         "default": "mdi:current-ac"
       },
       "solar_power_factor": {
         "default": "mdi:gauge"
       },
-      "solar_power_factor_ep01": {
+      "solar_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "solar_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "solar_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "solar_power_factor_ep04": {
+      "solar_power_factor_phase": {
         "default": "mdi:gauge"
       },
       "grid_power_aplus": {
         "default": "mdi:transmission-tower-import"
       },
-      "grid_power_aplus_ep01": {
+      "grid_power_aplus_total": {
         "default": "mdi:transmission-tower-import"
       },
-      "grid_power_aplus_ep02": {
-        "default": "mdi:transmission-tower-import"
-      },
-      "grid_power_aplus_ep03": {
-        "default": "mdi:transmission-tower-import"
-      },
-      "grid_power_aplus_ep04": {
+      "grid_power_aplus_phase": {
         "default": "mdi:transmission-tower-import"
       },
       "grid_power_aminus": {
         "default": "mdi:transmission-tower-export"
       },
-      "grid_power_aminus_ep01": {
+      "grid_power_aminus_total": {
         "default": "mdi:transmission-tower-export"
       },
-      "grid_power_aminus_ep02": {
-        "default": "mdi:transmission-tower-export"
-      },
-      "grid_power_aminus_ep03": {
-        "default": "mdi:transmission-tower-export"
-      },
-      "grid_power_aminus_ep04": {
+      "grid_power_aminus_phase": {
         "default": "mdi:transmission-tower-export"
       },
       "grid_energy_aplus": {
         "default": "mdi:transmission-tower-import"
       },
-      "grid_energy_aplus_ep01": {
+      "grid_energy_aplus_total": {
         "default": "mdi:transmission-tower-import"
       },
-      "grid_energy_aplus_ep02": {
-        "default": "mdi:transmission-tower-import"
-      },
-      "grid_energy_aplus_ep03": {
-        "default": "mdi:transmission-tower-import"
-      },
-      "grid_energy_aplus_ep04": {
+      "grid_energy_aplus_phase": {
         "default": "mdi:transmission-tower-import"
       },
       "grid_energy_aminus": {
         "default": "mdi:transmission-tower-export"
       },
-      "grid_energy_aminus_ep01": {
+      "grid_energy_aminus_total": {
         "default": "mdi:transmission-tower-export"
       },
-      "grid_energy_aminus_ep02": {
-        "default": "mdi:transmission-tower-export"
-      },
-      "grid_energy_aminus_ep03": {
-        "default": "mdi:transmission-tower-export"
-      },
-      "grid_energy_aminus_ep04": {
+      "grid_energy_aminus_phase": {
         "default": "mdi:transmission-tower-export"
       },
       "grid_voltage": {
         "default": "mdi:sine-wave"
       },
-      "grid_voltage_ep01": {
+      "grid_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "grid_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "grid_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "grid_voltage_ep04": {
+      "grid_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "grid_current": {
         "default": "mdi:current-ac"
       },
-      "grid_current_ep01": {
+      "grid_current_total": {
         "default": "mdi:current-ac"
       },
-      "grid_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "grid_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "grid_current_ep04": {
+      "grid_current_phase": {
         "default": "mdi:current-ac"
       },
       "grid_power_factor": {
         "default": "mdi:gauge"
       },
-      "grid_power_factor_ep01": {
+      "grid_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "grid_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "grid_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "grid_power_factor_ep04": {
+      "grid_power_factor_phase": {
         "default": "mdi:gauge"
       },
       "home_power_aplus": {
         "default": "mdi:flash"
       },
-      "home_power_aplus_ep01": {
+      "home_power_aplus_total": {
         "default": "mdi:flash"
       },
-      "home_power_aplus_ep02": {
-        "default": "mdi:flash"
-      },
-      "home_power_aplus_ep03": {
-        "default": "mdi:flash"
-      },
-      "home_power_aplus_ep04": {
+      "home_power_aplus_phase": {
         "default": "mdi:flash"
       },
       "home_power_aminus": {
         "default": "mdi:flash"
       },
-      "home_power_aminus_ep01": {
+      "home_power_aminus_total": {
         "default": "mdi:flash"
       },
-      "home_power_aminus_ep02": {
-        "default": "mdi:flash"
-      },
-      "home_power_aminus_ep03": {
-        "default": "mdi:flash"
-      },
-      "home_power_aminus_ep04": {
+      "home_power_aminus_phase": {
         "default": "mdi:flash"
       },
       "home_energy_aplus": {
         "default": "mdi:counter"
       },
-      "home_energy_aplus_ep01": {
+      "home_energy_aplus_total": {
         "default": "mdi:counter"
       },
-      "home_energy_aplus_ep02": {
-        "default": "mdi:counter"
-      },
-      "home_energy_aplus_ep03": {
-        "default": "mdi:counter"
-      },
-      "home_energy_aplus_ep04": {
+      "home_energy_aplus_phase": {
         "default": "mdi:counter"
       },
       "home_energy_aminus": {
         "default": "mdi:counter"
       },
-      "home_energy_aminus_ep01": {
+      "home_energy_aminus_total": {
         "default": "mdi:counter"
       },
-      "home_energy_aminus_ep02": {
-        "default": "mdi:counter"
-      },
-      "home_energy_aminus_ep03": {
-        "default": "mdi:counter"
-      },
-      "home_energy_aminus_ep04": {
+      "home_energy_aminus_phase": {
         "default": "mdi:counter"
       },
       "home_voltage": {
         "default": "mdi:sine-wave"
       },
-      "home_voltage_ep01": {
+      "home_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "home_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "home_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "home_voltage_ep04": {
+      "home_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "home_current": {
         "default": "mdi:current-ac"
       },
-      "home_current_ep01": {
+      "home_current_total": {
         "default": "mdi:current-ac"
       },
-      "home_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "home_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "home_current_ep04": {
+      "home_current_phase": {
         "default": "mdi:current-ac"
       },
       "home_power_factor": {
         "default": "mdi:gauge"
       },
-      "home_power_factor_ep01": {
+      "home_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "home_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "home_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "home_power_factor_ep04": {
+      "home_power_factor_phase": {
         "default": "mdi:gauge"
       },
       "load_power_aplus": {
         "default": "mdi:flash"
       },
-      "load_power_aplus_ep01": {
+      "load_power_aplus_total": {
         "default": "mdi:flash"
       },
-      "load_power_aplus_ep02": {
-        "default": "mdi:flash"
-      },
-      "load_power_aplus_ep03": {
-        "default": "mdi:flash"
-      },
-      "load_power_aplus_ep04": {
+      "load_power_aplus_phase": {
         "default": "mdi:flash"
       },
       "load_power_aminus": {
         "default": "mdi:flash"
       },
-      "load_power_aminus_ep01": {
+      "load_power_aminus_total": {
         "default": "mdi:flash"
       },
-      "load_power_aminus_ep02": {
-        "default": "mdi:flash"
-      },
-      "load_power_aminus_ep03": {
-        "default": "mdi:flash"
-      },
-      "load_power_aminus_ep04": {
+      "load_power_aminus_phase": {
         "default": "mdi:flash"
       },
       "load_energy_aplus": {
         "default": "mdi:counter"
       },
-      "load_energy_aplus_ep01": {
+      "load_energy_aplus_total": {
         "default": "mdi:counter"
       },
-      "load_energy_aplus_ep02": {
-        "default": "mdi:counter"
-      },
-      "load_energy_aplus_ep03": {
-        "default": "mdi:counter"
-      },
-      "load_energy_aplus_ep04": {
+      "load_energy_aplus_phase": {
         "default": "mdi:counter"
       },
       "load_energy_aminus": {
         "default": "mdi:counter"
       },
-      "load_energy_aminus_ep01": {
+      "load_energy_aminus_total": {
         "default": "mdi:counter"
       },
-      "load_energy_aminus_ep02": {
-        "default": "mdi:counter"
-      },
-      "load_energy_aminus_ep03": {
-        "default": "mdi:counter"
-      },
-      "load_energy_aminus_ep04": {
+      "load_energy_aminus_phase": {
         "default": "mdi:counter"
       },
       "load_voltage": {
         "default": "mdi:sine-wave"
       },
-      "load_voltage_ep01": {
+      "load_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "load_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "load_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "load_voltage_ep04": {
+      "load_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "load_current": {
         "default": "mdi:current-ac"
       },
-      "load_current_ep01": {
+      "load_current_total": {
         "default": "mdi:current-ac"
       },
-      "load_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "load_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "load_current_ep04": {
+      "load_current_phase": {
         "default": "mdi:current-ac"
       },
       "load_power_factor": {
         "default": "mdi:gauge"
       },
-      "load_power_factor_ep01": {
+      "load_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "load_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "load_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "load_power_factor_ep04": {
+      "load_power_factor_phase": {
         "default": "mdi:gauge"
       },
       "bidirectional_power_aplus": {
         "default": "mdi:flash"
       },
-      "bidirectional_power_aplus_ep01": {
+      "bidirectional_power_aplus_total": {
         "default": "mdi:flash"
       },
-      "bidirectional_power_aplus_ep02": {
-        "default": "mdi:flash"
-      },
-      "bidirectional_power_aplus_ep03": {
-        "default": "mdi:flash"
-      },
-      "bidirectional_power_aplus_ep04": {
+      "bidirectional_power_aplus_phase": {
         "default": "mdi:flash"
       },
       "bidirectional_power_aminus": {
         "default": "mdi:flash"
       },
-      "bidirectional_power_aminus_ep01": {
+      "bidirectional_power_aminus_total": {
         "default": "mdi:flash"
       },
-      "bidirectional_power_aminus_ep02": {
-        "default": "mdi:flash"
-      },
-      "bidirectional_power_aminus_ep03": {
-        "default": "mdi:flash"
-      },
-      "bidirectional_power_aminus_ep04": {
+      "bidirectional_power_aminus_phase": {
         "default": "mdi:flash"
       },
       "bidirectional_energy_aplus": {
         "default": "mdi:counter"
       },
-      "bidirectional_energy_aplus_ep01": {
+      "bidirectional_energy_aplus_total": {
         "default": "mdi:counter"
       },
-      "bidirectional_energy_aplus_ep02": {
-        "default": "mdi:counter"
-      },
-      "bidirectional_energy_aplus_ep03": {
-        "default": "mdi:counter"
-      },
-      "bidirectional_energy_aplus_ep04": {
+      "bidirectional_energy_aplus_phase": {
         "default": "mdi:counter"
       },
       "bidirectional_energy_aminus": {
         "default": "mdi:counter"
       },
-      "bidirectional_energy_aminus_ep01": {
+      "bidirectional_energy_aminus_total": {
         "default": "mdi:counter"
       },
-      "bidirectional_energy_aminus_ep02": {
-        "default": "mdi:counter"
-      },
-      "bidirectional_energy_aminus_ep03": {
-        "default": "mdi:counter"
-      },
-      "bidirectional_energy_aminus_ep04": {
+      "bidirectional_energy_aminus_phase": {
         "default": "mdi:counter"
       },
       "bidirectional_voltage": {
         "default": "mdi:sine-wave"
       },
-      "bidirectional_voltage_ep01": {
+      "bidirectional_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "bidirectional_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "bidirectional_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "bidirectional_voltage_ep04": {
+      "bidirectional_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "bidirectional_current": {
         "default": "mdi:current-ac"
       },
-      "bidirectional_current_ep01": {
+      "bidirectional_current_total": {
         "default": "mdi:current-ac"
       },
-      "bidirectional_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "bidirectional_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "bidirectional_current_ep04": {
+      "bidirectional_current_phase": {
         "default": "mdi:current-ac"
       },
       "bidirectional_power_factor": {
         "default": "mdi:gauge"
       },
-      "bidirectional_power_factor_ep01": {
+      "bidirectional_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "bidirectional_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "bidirectional_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "bidirectional_power_factor_ep04": {
+      "bidirectional_power_factor_phase": {
         "default": "mdi:gauge"
       },
       "unknown_power_aplus": {
         "default": "mdi:flash"
       },
-      "unknown_power_aplus_ep01": {
+      "unknown_power_aplus_total": {
         "default": "mdi:flash"
       },
-      "unknown_power_aplus_ep02": {
-        "default": "mdi:flash"
-      },
-      "unknown_power_aplus_ep03": {
-        "default": "mdi:flash"
-      },
-      "unknown_power_aplus_ep04": {
+      "unknown_power_aplus_phase": {
         "default": "mdi:flash"
       },
       "unknown_power_aminus": {
         "default": "mdi:flash"
       },
-      "unknown_power_aminus_ep01": {
+      "unknown_power_aminus_total": {
         "default": "mdi:flash"
       },
-      "unknown_power_aminus_ep02": {
-        "default": "mdi:flash"
-      },
-      "unknown_power_aminus_ep03": {
-        "default": "mdi:flash"
-      },
-      "unknown_power_aminus_ep04": {
+      "unknown_power_aminus_phase": {
         "default": "mdi:flash"
       },
       "unknown_energy_aplus": {
         "default": "mdi:counter"
       },
-      "unknown_energy_aplus_ep01": {
+      "unknown_energy_aplus_total": {
         "default": "mdi:counter"
       },
-      "unknown_energy_aplus_ep02": {
-        "default": "mdi:counter"
-      },
-      "unknown_energy_aplus_ep03": {
-        "default": "mdi:counter"
-      },
-      "unknown_energy_aplus_ep04": {
+      "unknown_energy_aplus_phase": {
         "default": "mdi:counter"
       },
       "unknown_energy_aminus": {
         "default": "mdi:counter"
       },
-      "unknown_energy_aminus_ep01": {
+      "unknown_energy_aminus_total": {
         "default": "mdi:counter"
       },
-      "unknown_energy_aminus_ep02": {
-        "default": "mdi:counter"
-      },
-      "unknown_energy_aminus_ep03": {
-        "default": "mdi:counter"
-      },
-      "unknown_energy_aminus_ep04": {
+      "unknown_energy_aminus_phase": {
         "default": "mdi:counter"
       },
       "unknown_voltage": {
         "default": "mdi:sine-wave"
       },
-      "unknown_voltage_ep01": {
+      "unknown_voltage_total": {
         "default": "mdi:sine-wave"
       },
-      "unknown_voltage_ep02": {
-        "default": "mdi:sine-wave"
-      },
-      "unknown_voltage_ep03": {
-        "default": "mdi:sine-wave"
-      },
-      "unknown_voltage_ep04": {
+      "unknown_voltage_phase": {
         "default": "mdi:sine-wave"
       },
       "unknown_current": {
         "default": "mdi:current-ac"
       },
-      "unknown_current_ep01": {
+      "unknown_current_total": {
         "default": "mdi:current-ac"
       },
-      "unknown_current_ep02": {
-        "default": "mdi:current-ac"
-      },
-      "unknown_current_ep03": {
-        "default": "mdi:current-ac"
-      },
-      "unknown_current_ep04": {
+      "unknown_current_phase": {
         "default": "mdi:current-ac"
       },
       "unknown_power_factor": {
         "default": "mdi:gauge"
       },
-      "unknown_power_factor_ep01": {
+      "unknown_power_factor_total": {
         "default": "mdi:gauge"
       },
-      "unknown_power_factor_ep02": {
-        "default": "mdi:gauge"
-      },
-      "unknown_power_factor_ep03": {
-        "default": "mdi:gauge"
-      },
-      "unknown_power_factor_ep04": {
+      "unknown_power_factor_phase": {
         "default": "mdi:gauge"
       }
     }

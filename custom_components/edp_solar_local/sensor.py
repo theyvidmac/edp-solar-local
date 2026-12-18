@@ -37,8 +37,15 @@ class MeterSensor(SensorEntity):
         role = meter_role({ep: topology})
         if role not in ('solar', 'grid', 'home', 'load', 'bidirectional'):
             role = 'unknown'
-        suffix = f'_ep{ep}' if len(meter.snapshot.topology) > 1 and ep in ('01', '02', '03', '04') else ''
-        self._attr_translation_key = f'{role}_{field}{suffix}'
+        self._attr_translation_key = f'{role}_{field}'
+        # Name the phase (as the meter reports it) only when several points are exposed.
+        if len(meter.snapshot.topology) > 1:
+            phase = meter.snapshot.phase(ep)
+            if phase == 'RST':
+                self._attr_translation_key += '_total'
+            elif phase:
+                self._attr_translation_key += '_phase'
+                self._attr_translation_placeholders = {'phase': phase}
         self._attr_unique_id = f'{meter.mac}_{ep}_{field}'
         info = meter.snapshot.info
         self._attr_device_info = DeviceInfo(
@@ -63,7 +70,10 @@ class MeterSensor(SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        return {'measuring_point': self.ep, 'topology': self.meter.snapshot.topology.get(self.ep)}
+        snapshot = self.meter.snapshot
+        return {'measuring_point': self.ep, 'phase': snapshot.phase(self.ep),
+                'topology': snapshot.topology.get(self.ep),
+                'polarity_inverted': snapshot.endpoint_config.get(self.ep, {}).get('polarity_inverted')}
 
     async def async_added_to_hass(self):
         self.async_on_remove(async_dispatcher_connect(self.hass, self.meter.signal, self.async_write_ha_state))
